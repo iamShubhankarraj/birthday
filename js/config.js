@@ -4,7 +4,7 @@
    Bas is file mein text badlo, baaki website khud update ho jayegi.
    Tokens you can use anywhere in the text below:
      {{callName}}  → her everyday call name   (default: meri pahaadan)
-     {{petName}}   → her endearment in letter (default: meri Bathina)
+     {{petName}}   → her endearment in letter (default: meri pahaadan)
      {{birthday}}  → her birthday date        (placeholder below)
      {{myName}}    → your signature           (placeholder below)
    ============================================================ */
@@ -14,7 +14,7 @@ window.PB_CONFIG = {
   /* ---------- 1. HER DETAILS (fill these when final) ---------- */
   her: {
     callName: "meri pahaadan",          // her everyday call name
-    petName:  "meri Bathina",           // Pahadi word of endearment — "my beloved"
+    petName:  "meri pahaadan",
     birthday: "20 December 2026"        // her birthday
   },
 
@@ -49,7 +49,7 @@ window.PB_CONFIG = {
     plan: {
       tag: "Mera vision",
       line: "Pahad → Khet → Maidan → Ganga → Ghar",
-      note: "ye koi proposal nahi hai — bas mera vision hai, ek din aisa safar tumhare saath",
+      note: "bas mera vision hai — ek din aisa safar, tumhare saath",
       overlayKicker: "Mera vision, mera plan",
       overlayTitle: "Pahadon se ghar tak",
       overlayLine: "Paanch padaav · ek safar · ek sapna",
@@ -68,7 +68,7 @@ window.PB_CONFIG = {
         title: "Vidai ki subah",
         lines: [
           "Teri ek muskurahat pe pahad bhi jhuk jaate hain.",
-          "Aaj pahadon ne apni sabse pyaari beti ko rukhsat kiya hai."
+          "Aaj ka safar yahin se shuru hota hai."
         ]
       },
       {
@@ -84,7 +84,7 @@ window.PB_CONFIG = {
         title: "Doori kuch bhi nahi",
         lines: [
           "Pahad aur maidan mein kitni bhi doori ho,",
-          "dil toh tab se ek hi jagah rehta hai — tere paas."
+          "manzil se zyada khoobsurat woh raasta hota hai jo saath tay ho."
         ]
       },
       {
@@ -114,14 +114,13 @@ window.PB_CONFIG = {
     closeLabel: "Band karo",
     openLabel: "Chitthi kholo",
     dateLine: "{{birthday}}",
-    salutation: "Meri pyaari {{petName}},",
+    salutation: "{{petName}},",
     paragraphs: [
-      "Aaj tumhara din hai, {{petName}}. Socha tha kuch bada karun, kuch aisa jo sirf tohfa na ho — ek ehsaas ho. Isiliye ye chitthi hai, aur is poori website ke peeche bas ek hi baat hai: tum.",
-      "Tum pahadon ki ho — tumhari hansi mein subah ki roshni hai, tumhari baaton mein deodar ki thandak, aur tumhare saath hone mein woh sukoon hai jo sirf unchi jagahon par milta hai. Jab tum hasti ho, lagta hai jaise poora pahad muskura raha ho.",
-      "Main maidan ka hoon, jahan door tak zameen aur aasman milte hain. Par sach ye hai ki tumhare aane ke baad meri duniya mein pahad aa gaye. Ab jahan bhi jaaun, tumhari yaad ek unchai ki tarah saath chalti hai — khoobsurat, shaant, aur meri.",
-      "Jo safar tumne is website mein dekha, woh koi proposal nahi hai. Woh mera vision hai, mera plan hai — ki ek din zindagi ka har raasta, har mod, har padaav tumhare saath ho. Pahad ho ya maidan, subah ho ya shaam, manzil se zyada khaas woh saath hai jo tumhara hai.",
-      "Aaj ke din bas itni si dua hai — tumhari har chhoti-badi khwahish poori ho, tumhara chehra hamesha aise hi khilta rahe, aur main har saal tumhare birthday ko pichle saal se zyada pyaara bana sakoon. Tum khush raho, yahi meri sabse badi wish hai.",
-      "Happy Birthday, {{callName}}. Tum meri Bathina ho — mera sukoon, meri khushi, aur meri duniya ka sabse khoobsurat pahad."
+      "Aaj tumhara din hai. Socha, sirf ek wish bhej dena kaafi nahi hoga — kuch aisa banana chahiye jo tumhe muskurane par majboor kar de. Isiliye ye chhota sa surprise hai, aur ye chitthi usi ka ek hissa hai.",
+      "Tum pahadon ki ho, aur shayad isiliye tumhari hansi mein subah wali roshni hai aur tumhari baaton mein woh shaanti jo unchi jagahon par milti hai. Tumse baat karke din halka ho jata hai — ye baat main kabhi seedha keh nahi paaya, toh aaj likh di.",
+      "Jo safar tumne is website mein dekha, woh mera vision hai, mera plan hai. Koi bada daava nahi, bas ek soch hai — ki zindagi ke raaste, chahe pahad ke hon ya maidan ke, achhe logon ke saath aur khoobsurat ho jate hain. Aur tum un achhe logon mein sabse aage ho.",
+      "Aaj ke din bas itni si wish hai — tumhari har khwahish poori ho, tum hamesha aise hi hasti raho, aur tumhari zindagi mein woh sab aaye jiski tum haqdaar ho. Tum khush raho, yahi sabse badi baat hai.",
+      "Happy Birthday, {{callName}}. Aaj ka din tumhara hai — ise poori tarah jiyo."
     ],
     closing: "Tumhara,",
     signature: "{{myName}}"
@@ -164,7 +163,7 @@ window.PB_CONFIG = {
     sub: "Aur ye safar abhi shuru hua hai.",
     signature: "{{myName}}",
     again: "phir se dekho",
-    footer: "Banaya gaya, poori dil se · {{callName}} ke liye"
+    footer: "Banaya gaya, sirf tumhare din ke liye · {{callName}}"
   },
 
   /* ---------- 9. TOP VIDEO (Shubhankar will add his video here) ----------
