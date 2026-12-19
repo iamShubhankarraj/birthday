@@ -87,7 +87,7 @@
   set('closingSign', t(Z.signature));
   set('watchAgain', t(Z.again) + ' ↑');
   set('footerNote', t(Z.footer));
-  document.title = t((H.title || 'Happy Birthday') + (H.titleAccent ? ', ' + H.titleAccent : '') + ' · Pahadi se Bihar');
+  document.title = t((H.title || 'Happy Birthday') + ' ' + (H.titleAccent || 'meri pahaadan'));
 
   /* ---------- tune buttons mirror ---------- */
   if (PB.tune) {
@@ -147,4 +147,27 @@
       window.scrollTo({ top: 0, behavior: PB.reduced() ? 'auto' : 'smooth' });
     });
   }
+
+  /* ---------- top video: Shubhankar ki video, sabse upar ---------- */
+  (function () {
+    const V = CFG.video || {};
+    const vid = $('birthdayVideo'), ph = $('topVideoPlaceholder'), btn = $('topVideoSound');
+    set('topVideoCaption', t(V.caption || ''));
+    set('topVideoPlaceholderText', t(V.placeholder || 'Yahan tumhari video chalegi'));
+    if (!vid) return;
+    if (V.poster) vid.poster = V.poster;
+    vid.addEventListener('canplay', function () {
+      if (ph) ph.classList.add('hidden');
+      if (btn) btn.classList.remove('hidden');
+      const pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+    });
+    vid.addEventListener('error', function () { if (ph) ph.classList.remove('hidden'); }, true);
+    if (V.src) { vid.src = V.src; vid.load(); }
+    if (btn) btn.addEventListener('click', function () {
+      vid.muted = !vid.muted;
+      btn.textContent = vid.muted ? 'Awaaz on karo' : 'Awaaz band karo';
+      btn.setAttribute('aria-pressed', vid.muted ? 'false' : 'true');
+      if (!vid.muted) { const pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    });
+  })();
 })();
