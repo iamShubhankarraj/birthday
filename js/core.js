@@ -12,7 +12,7 @@
     const h = CFG.her || {};
     return {
       callName: h.callName || 'meri pahaadan',
-      petName: h.petName || 'meri Bathina',
+      petName: h.petName || 'meri pahaadan',
       birthday: h.birthday || '[DD Month YYYY]',
       myName: CFG.myName || '[Tumhara naam]'
     };
