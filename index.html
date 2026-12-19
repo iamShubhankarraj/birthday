@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a17">
+  <title>Pahadi se Bihar · Ek safar, pahadon se ghar tak</title>
+  <meta name="description" content="Palampur se Walipur tak — ek doli ka safar, ek chitthi, aur 22,000 baar likha hua ek hi pyaara naam.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a17'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8c477' font-family='Georgia,serif'%3E✦%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Italianno&family=JetBrains+Mono:wght@400;500&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ TOP NAV ============ -->
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="nav-brand" href="#top" aria-label="Phir se shuruaat">
+      <span class="brand-mark">✦</span><span class="brand-text">Pahadi <em>se</em> Bihar</span>
+    </a>
+    <div class="nav-links">
+      <a href="#safar">Safar</a>
+      <a href="#chitthi">Chitthi</a>
+      <a href="#phool">Phool</a>
+      <a href="#cake">Cake</a>
+    </div>
+    <button class="tune-btn" id="tuneBtn" type="button" aria-pressed="false" aria-label="Dhunn bajao">
+      <span class="tune-disc" aria-hidden="true"><i></i></span>
+      <span class="tune-label" id="tuneLabel">Dhunn bajao</span>
+    </button>
+  </nav>
+
+  <!-- ============ CHAPTER 0 — FIREWORKS + CODE ============ -->
+  <section class="hero" id="top" aria-label="Aatishbaazi">
+    <div class="sky" id="skyWrap">
+      <canvas id="skyCanvas" aria-label="Raat ka aasman, aatishbaazi, shehar aur do pul"></canvas>
+      <div class="hero-copy">
+        <p class="hero-kicker" id="heroKicker">20 December · Palampur <span>→</span> Walipur</p>
+        <h1 id="heroTitle"><span class="hb-line">Happy Birthday</span><span class="hb-name">meri pahaadan</span></h1>
+        <p class="hero-sub" id="heroSub"></p>
+      </div>
+      <p class="sky-hint" id="skyHint">aasman pe tap karo — ek aur aatishbaazi</p>
+      <a class="scroll-cue" href="#safar" aria-label="Neeche scroll karo">
+        <span id="scrollHint">scroll karo, surprise shuru hota hai</span>
+        <span class="scroll-line" aria-hidden="true"><i></i></span>
+      </a>
+    </div>
+    <div class="editor-zone">
+      <div class="editor" id="editor">
+        <div class="editor-bar">
+          <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="editor-title">fireworks.py</span>
+          <span class="editor-lang">Python</span>
+        </div>
+        <div class="editor-body" id="editorBody" aria-label="Live Python code jo aatishbaazi banata hai"></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ============ CHAPTER 1 — DOLI SAFAR ============ -->
+    <section class="chapter safar" id="safar" aria-labelledby="safarHeading">
+      <header class="sec-head reveal">
+        <p class="kicker" id="safarKicker">Chapter 1 · Safar</p>
+        <h2 id="safarHeading">Doli ka safar</h2>
+        <p class="sec-sub" id="safarSub">Palampur ke pahadon se lekar Walipur ke aangan tak</p>
+      </header>
+
+      <div class="plan-strip reveal" id="safarPlan">
+        <span class="plan-tag" id="safarPlanTag">Asli plan</span>
+        <div class="plan-strip-text">
+          <p class="plan-strip-line" id="safarPlanLine">Palampur → Khet → Maidan → Ganga → Ghar</p>
+          <p class="plan-strip-note" id="safarPlanNote"></p>
+        </div>
+      </div>
+
+      <div class="stage-wrap reveal" id="safarStage">
+        <div class="stage" id="doliStage">
+          <canvas id="doliCanvas" aria-label="Doli ka safar — Palampur se Bihar tak, paanch drishya"></canvas>
+          <div class="stage-vignette" aria-hidden="true"></div>
+          <p class="scene-chip" id="sceneChip"></p>
+          <div class="plan-card" id="planCard" role="status" aria-live="polite">
+            <p class="plan-ornament" aria-hidden="true">✦ ✦ ✦</p>
+            <p class="plan-kicker" id="planKicker">Ye hai asli plan</p>
+            <p class="plan-title" id="planTitle">Palampur se Walipur tak</p>
+            <p class="plan-line" id="planLine">Paanch padaav · ek doli · ek ghar</p>
+            <p class="plan-note" id="planNote"></p>
+          </div>
+          <div class="stop-card" id="stopCard" role="status" aria-live="polite">
+            <p class="stop-ornament" aria-hidden="true">✦</p>
+            <p class="stop-title" id="stopTitle"></p>
+            <p class="stop-lines" id="stopLines"></p>
+          </div>
+          <p class="arrival-ribbon" id="arrivalRibbon"></p>
+        </div>
+
+        <div class="journey-ui">
+          <div class="journey-buttons">
+            <button class="btn gold" id="doliToggle" type="button" aria-pressed="true">Ruko</button>
+            <button class="btn ghost hidden" id="doliReplay" type="button">Phir se chalao</button>
+          </div>
+          <div class="progress" id="progress" aria-hidden="true">
+            <div class="progress-track"></div>
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-nodes" id="progressNodes"></div>
+            <div class="progress-doli" id="progressDoli">❖</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 2 — CHITTHI ============ -->
+    <section class="chapter chitthi" id="chitthi" aria-labelledby="chitthiHeading">
+      <header class="sec-head reveal">
+        <p class="kicker" id="chitthiKicker">Chapter 2 · Chitthi</p>
+        <h2 id="chitthiHeading">Tumhare liye ek chitthi hai</h2>
+      </header>
+
+      <div class="letter-stage reveal" id="letterStage">
+        <div class="envelope-scene" id="envelopeScene">
+          <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-label="Chitthi kholo">
+            <span class="env-shadow" aria-hidden="true"></span>
+            <span class="env-letter-peek" aria-hidden="true"></span>
+            <span class="env-back" aria-hidden="true"></span>
+            <span class="env-front" aria-hidden="true">
+              <span class="env-flap"></span>
+              <span class="env-lace"></span>
+              <span class="env-address"><i>Walipur, Bihar</i><small>se</small><b>Palampur, Himachal</b></span>
+            </span>
+            <span class="env-seal" aria-hidden="true"><span class="seal-half left"></span><span class="seal-half right"></span><span class="seal-crest">✦</span></span>
+            <span class="env-stamp" aria-hidden="true"><i>✶</i><small>PAHADI<br>POST</small></span>
+          </button>
+          <p class="env-caption" id="envCaption">Tumhare liye ek chitthi hai</p>
+          <p class="env-hint" id="envHint">tap karke seal todo</p>
+        </div>
+
+        <article class="letter-paper" id="letterPaper" aria-hidden="true">
+          <div class="paper-glow" aria-hidden="true"></div>
+          <div class="paper-inner">
+            <span class="paper-corner tl" aria-hidden="true"></span>
+            <span class="paper-corner tr" aria-hidden="true"></span>
+            <span class="paper-corner bl" aria-hidden="true"></span>
+            <span class="paper-corner br" aria-hidden="true"></span>
+            <div class="paper-head">
+              <span class="paper-flourish" aria-hidden="true">❦</span>
+              <span class="paper-date" id="letterDate"></span>
+            </div>
+            <h3 class="paper-salutation" id="letterSalutation"></h3>
+            <div class="paper-body" id="letterBody"></div>
+            <div class="paper-close">
+              <p class="paper-closing" id="letterClosing"></p>
+              <p class="paper-sign" id="letterSign"></p>
+            </div>
+          </div>
+          <div class="paper-actions">
+            <button class="btn ghost" id="letterClose" type="button">Band karo</button>
+          </div>
+        </article>
+
+        <div class="petals" id="letterPetals" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 3 — 22,000 FLOWER ============ -->
+    <section class="chapter phool" id="phool" aria-labelledby="phoolHeading">
+      <header class="sec-head reveal">
+        <p class="kicker" id="phoolKicker">Chapter 3 · Phool</p>
+        <h2 id="phoolHeading">22,000 baar, ek hi baat</h2>
+      </header>
+
+      <div class="flower-wrap reveal">
+        <div class="flower-counter" aria-live="polite">
+          <span class="counter-num" id="flowerCount">0</span>
+          <span class="counter-sep">/</span>
+          <span class="counter-total" id="flowerTotal">22,000</span>
+          <span class="counter-label">baar likha</span>
+        </div>
+        <div class="flower-canvas-wrap" id="flowerWrap">
+          <canvas id="flowerCanvas" aria-label="22,000 chhote shabdon se bana ek khilta hua phool"></canvas>
+          <p class="flower-tap-hint" id="flowerTapHint">phool ko chhuo ♥</p>
+        </div>
+        <p class="flower-caption" id="flowerCaption"></p>
+        <button class="btn gold" id="flowerReplay" type="button">Phir se khilao</button>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 4 — CAKE ============ -->
+    <section class="chapter cake" id="cake" aria-labelledby="cakeHeading">
+      <header class="sec-head reveal">
+        <p class="kicker" id="cakeKicker">Chapter 4 · Cake</p>
+        <h2 id="cakeHeading">Ab bas, ek chhoti si wish</h2>
+        <p class="sec-sub" id="cakeSub">Aankhein band karo, dil se maango… aur phoonk maaro</p>
+      </header>
+
+      <div class="cake-wrap reveal">
+        <div class="cake-stage" id="cakeStage">
+          <div class="cake-glow" id="cakeGlow" aria-hidden="true"></div>
+          <div class="cake-art" id="cakeArt" aria-hidden="true"></div>
+          <canvas id="cakeCanvas" aria-hidden="true"></canvas>
+          <div class="wish-card" id="wishCard" role="status" aria-live="polite">
+            <p class="wish-ornament" aria-hidden="true">✦ ❦ ✦</p>
+            <p class="wish-title" id="wishTitle"></p>
+            <p class="wish-sub" id="wishSub"></p>
+          </div>
+        </div>
+
+        <div class="cake-controls">
+          <button class="btn gold blow-btn" id="blowBtn" type="button">
+            <span class="blow-fill" id="blowFill" aria-hidden="true"></span>
+            <span class="blow-label"><span id="blowLabel">Phoonk maro</span><small id="blowHint">dabaaye rakho</small></span>
+          </button>
+          <button class="btn ghost" id="micBtn" type="button" aria-pressed="false">Mic se phoonk maro</button>
+          <button class="btn ghost hidden" id="relightBtn" type="button">Phir se jalayo</button>
+          <button class="btn ghost gold-text hidden" id="cakeTuneBtn" type="button">Dhunn bajao</button>
+        </div>
+        <p class="cake-note" id="cakeNote" role="status"></p>
+      </div>
+    </section>
+
+    <!-- ============ CLOSING ============ -->
+    <footer class="closing" id="closing" aria-label="Aakhri baat">
+      <div class="closing-stage reveal">
+        <canvas id="closingCanvas" aria-label="Raat ka aangan, jalte diye aur aaram karti doli"></canvas>
+        <div class="closing-fade" aria-hidden="true"></div>
+      </div>
+      <div class="closing-copy reveal">
+        <p class="closing-kicker" aria-hidden="true">✦</p>
+        <p class="closing-line" id="closingLine"></p>
+        <p class="closing-sub" id="closingSub"></p>
+        <p class="closing-sign">— <span id="closingSign"></span></p>
+        <a href="#top" class="again-link" id="watchAgain">phir se dekho <span aria-hidden="true">↑</span></a>
+      </div>
+      <p class="footer-note" id="footerNote"></p>
+    </footer>
+  </main>
+
+  <!-- ============ GLOBAL GENTLE EFFECTS (never intercept taps) ============ -->
+  <canvas id="fxConfetti" aria-hidden="true"></canvas>
+  <div id="heartsLayer" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/tune.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/doli-art.js"></script>
+  <script src="js/doli.js"></script>
+  <script src="js/letter.js"></script>
+  <script src="js/flower.js"></script>
+  <script src="js/cake.js"></script>
+  <script src="js/closing.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
