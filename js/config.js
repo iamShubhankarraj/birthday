@@ -23,10 +23,10 @@ window.PB_CONFIG = {
 
   /* ---------- 3. HERO / OPENING ---------- */
   hero: {
-    kicker: "20 December · Palampur → Walipur",
+    kicker: "20 December · tumhara din",
     title: "Happy Birthday",            // big first line over the fireworks
     titleAccent: "{{callName}}",        // big italic second line
-    subtitle: "Ek safar, pahadon se ghar tak — Palampur se Walipur",
+    subtitle: "Aaj ka din sirf tumhara hai — aur ye chhota sa surprise bhi",
     scrollHint: "scroll karo, surprise shuru hota hai",
     skyHint: "aasman pe tap karo — ek aur aatishbaazi"
   },
@@ -41,41 +41,41 @@ window.PB_CONFIG = {
   safar: {
     kicker: "Chapter 1 · Safar",
     heading: "Doli ka safar",
-    subheading: "Palampur ke pahadon se lekar Walipur ke aangan tak",
+    subheading: "Mera vision, mera plan — pahadon se ghar tak ka ek safar",
     playLabel: "Doli chalao",
     pauseLabel: "Ruko",
     replayLabel: "Phir se chalao",
     // "asli plan" shown before the doli starts
     plan: {
-      tag: "Asli plan",
-      line: "Palampur → Khet → Maidan → Ganga → Ghar",
-      note: "paanch padaav, ek doli, aur ek hi manzil — tumhara aangan",
-      overlayKicker: "Ye hai asli plan",
-      overlayTitle: "Palampur se Walipur tak",
-      overlayLine: "Paanch padaav · ek doli · ek ghar",
+      tag: "Mera vision",
+      line: "Pahad → Khet → Maidan → Ganga → Ghar",
+      note: "ye koi proposal nahi hai — bas mera vision hai, ek din aisa safar tumhare saath",
+      overlayKicker: "Mera vision, mera plan",
+      overlayTitle: "Pahadon se ghar tak",
+      overlayLine: "Paanch padaav · ek safar · ek sapna",
       overlayNote: "doli khud chalti hai… chaho toh beech mein 'Ruko' dabaao"
     },
     sceneTitles: [
-      "Palampur — vidai ki subah",
+      "Vidai ki subah",
       "Seedhi-daar khet — utarta raasta",
       "Maidan — pahad peeche",
       "Ganga paar — shaam ka pul",
-      "Walipur — apna ghar"
+      "Apna ghar"
     ],
     stops: [
       {
-        scene: 1, when: 0.16, label: "Palampur", pause: 2.9,
+        scene: 1, when: 0.16, label: "Pahad", pause: 2.9,
         title: "Vidai ki subah",
         lines: [
           "Teri ek muskurahat pe pahad bhi jhuk jaate hain.",
-          "Aaj Palampur ne apni sabse pyaari beti ko rukhsat kiya hai."
+          "Aaj pahadon ne apni sabse pyaari beti ko rukhsat kiya hai."
         ]
       },
       {
         scene: 2, when: 0.34, label: "Khet", pause: 2.9,
         title: "Teri jadein",
         lines: [
-          "Palampur ki mitti, deodar ki khushboo, chai ke hari patte —",
+          "Pahadon ki mitti, deodar ki khushboo, chai ke hare patte —",
           "sab tere saath chal rahe hain, {{petName}}."
         ]
       },
@@ -92,18 +92,18 @@ window.PB_CONFIG = {
         title: "Ghar intezaar mein hai",
         lines: [
           "Ganga paar, shaam dhal rahi hai —",
-          "aur Walipur ke aangan mein tere liye diye jal rahe hain."
+          "aur ghar ke aangan mein tere liye diye jal rahe hain."
         ]
       },
       {
         scene: 5, when: 0.78, label: "Ghar", pause: 0,
         title: "Apna ghar",
         lines: [
-          "Pahadon se lekar aaya hoon, apne ghar, apne dil tak."
+          "Ye mera vision hai — pahadon se ghar tak, tumhare saath."
         ]
       }
     ],
-    arrivalLine: "Pahadon se lekar aaya hoon, apne ghar, apne dil tak."
+    arrivalLine: "Ye mera vision hai — pahadon se ghar tak, tumhare saath."
   },
 
   /* ---------- 5. CHITTHI — THE LETTER ---------- */
@@ -116,14 +116,14 @@ window.PB_CONFIG = {
     dateLine: "{{birthday}}",
     salutation: "Meri pyaari {{petName}},",
     paragraphs: [
-      "Aaj tumhara din hai. Aur maine socha — kya tohfa doon us ladki ko, jo mujhe pahadon se mili? Toh ye chitthi likhi hai, poori dil se.",
-      "Tumhe dekhkar lagta hai jaise Dhauladhar ki subah seedha mere saamne khadi ho. Teri hansi mein wahi roshni hai, teri baaton mein wahi thandak, aur teri aankhon mein wahi sukoon jo pahadon mein hota hai.",
-      "Main Bihar ke maidan se hoon, jahaan door tak sirf zameen aur aasman dikhta hai. Phir bhi tumhare aane se mere shehar mein pahad aa gaye. Tum Palampur se ho, par ab meri duniya ka sabse pyaara pahad tum ho.",
-      "Aaj tumhara birthday hai, toh pehli wish yeh hai — tumhari har choti se choti khwahish poori ho, tumhara chehra hamesha aise hi muskurata rahe. Aur doosri wish yeh hai ki main tumhare saath har saal is din ko aur bhi pyaara bana sakoon.",
-      "Palampur se Walipur tak ka safar lamba zaroor hai, par main waada karta hoon — tumhe kabhi akela nahi chhodunga. Jab thak jao toh sahara banoonga, jab dar lage toh saya, aur jab hasna ho toh sabse pehle main hi hasega.",
-      "Tum meri Bathina ho. Mera sukoon, meri dua, aur mera ghar. Chahe doli ho ya zindagi ka safar — main tumhe hamesha apne ghar, apne dil tak lekar aaunga."
+      "Aaj tumhara din hai, {{petName}}. Socha tha kuch bada karun, kuch aisa jo sirf tohfa na ho — ek ehsaas ho. Isiliye ye chitthi hai, aur is poori website ke peeche bas ek hi baat hai: tum.",
+      "Tum pahadon ki ho — tumhari hansi mein subah ki roshni hai, tumhari baaton mein deodar ki thandak, aur tumhare saath hone mein woh sukoon hai jo sirf unchi jagahon par milta hai. Jab tum hasti ho, lagta hai jaise poora pahad muskura raha ho.",
+      "Main maidan ka hoon, jahan door tak zameen aur aasman milte hain. Par sach ye hai ki tumhare aane ke baad meri duniya mein pahad aa gaye. Ab jahan bhi jaaun, tumhari yaad ek unchai ki tarah saath chalti hai — khoobsurat, shaant, aur meri.",
+      "Jo safar tumne is website mein dekha, woh koi proposal nahi hai. Woh mera vision hai, mera plan hai — ki ek din zindagi ka har raasta, har mod, har padaav tumhare saath ho. Pahad ho ya maidan, subah ho ya shaam, manzil se zyada khaas woh saath hai jo tumhara hai.",
+      "Aaj ke din bas itni si dua hai — tumhari har chhoti-badi khwahish poori ho, tumhara chehra hamesha aise hi khilta rahe, aur main har saal tumhare birthday ko pichle saal se zyada pyaara bana sakoon. Tum khush raho, yahi meri sabse badi wish hai.",
+      "Happy Birthday, {{callName}}. Tum meri Bathina ho — mera sukoon, meri khushi, aur meri duniya ka sabse khoobsurat pahad."
     ],
-    closing: "Hamesha tumhara,",
+    closing: "Tumhara,",
     signature: "{{myName}}"
   },
 
@@ -161,13 +161,25 @@ window.PB_CONFIG = {
   /* ---------- 8. CLOSING ---------- */
   closing: {
     line: "Ye toh sirf shuruaat hai. Asli safar toh tumhare saath hai.",
-    sub: "Palampur se Walipur tak — aur uske aage, hamesha.",
+    sub: "Aur ye safar abhi shuru hua hai.",
     signature: "{{myName}}",
     again: "phir se dekho",
     footer: "Banaya gaya, poori dil se · {{callName}} ke liye"
   },
 
-  /* ---------- 9. TUNE / MUSIC ---------- */
+  /* ---------- 9. TOP VIDEO (Shubhankar will add his video here) ----------
+     Video file ko assets/video/ folder mein is naam se rakho, ya neeche
+     src badal do. Video website ke sabse upar chalegi (muted autoplay,
+     loop; tap karne par awaaz on/off). File na ho toh ek sundar
+     placeholder frame dikhega. */
+  video: {
+    src: "assets/video/birthday-video.mp4",
+    poster: "",
+    caption: "Tumhare liye, kuch khaas",
+    placeholder: "Yahan tumhari video chalegi"
+  },
+
+  /* ---------- 10. TUNE / MUSIC ---------- */
   tune: {
     labelPlay: "Dhunn bajao",
     labelPause: "Dhunn band karo",
@@ -177,7 +189,7 @@ window.PB_CONFIG = {
     useFallbackSynth: true                     // agar audio file na mile toh soft music-box tune bajega
   },
 
-  /* ---------- 10. SHARED COLOURS (used by JS canvases) ---------- */
+  /* ---------- 11. SHARED COLOURS (used by JS canvases) ---------- */
   colors: {
     gold: "#e8c477",
     goldSoft: "#f6dfae",
