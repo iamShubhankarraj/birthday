@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070a17">
-  <title>Pahadi se Bihar · Ek safar, pahadon se ghar tak</title>
-  <meta name="description" content="Palampur se Walipur tak — ek doli ka safar, ek chitthi, aur 22,000 baar likha hua ek hi pyaara naam.">
+  <title>Happy Birthday meri pahaadan</title>
+  <meta name="description" content="Happy Birthday meri pahaadan — ek safar, ek chitthi, aur 22,000 baar likha hua ek hi pyaara naam.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a17'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e8c477' font-family='Georgia,serif'%3E✦%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -910,6 +910,20 @@ p { margin: 0; }
 }
 
 
+/* ============ TOP VIDEO ============ */
+.top-video{padding:5.2rem 1.1rem 0.4rem;max-width:980px;margin:0 auto;text-align:center}
+.top-video-frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(232,196,119,.35);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 6px rgba(232,196,119,.05);background:radial-gradient(120% 140% at 50% 0%,#1a2142 0%,#0a0e24 55%,#070a17 100%);aspect-ratio:16/9}
+.top-video-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.top-video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;color:#f6dfae;font-family:'Cormorant Garamond',Georgia,serif}
+.top-video-placeholder.hidden{display:none}
+.top-video-placeholder .tv-play{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;color:#070a17;background:linear-gradient(145deg,#f6dfae,#e8c477);box-shadow:0 0 44px rgba(232,196,119,.45);animation:tvPulse 2.4s ease-in-out infinite}
+.top-video-placeholder p{margin:0;font-size:clamp(1.25rem,4.5vw,1.8rem);font-style:italic;letter-spacing:.02em}
+@keyframes tvPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.top-video-sound{position:absolute;right:.9rem;bottom:.9rem;padding:.5rem 1rem;border-radius:999px;border:1px solid rgba(232,196,119,.5);background:rgba(7,10,23,.72);color:#f6dfae;font:600 .85rem Mulish,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.top-video-sound.hidden{display:none}
+.top-video-caption{margin:.85rem 0 0;color:#e8c477;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.15rem,4vw,1.5rem)}
+@media (max-width:640px){.top-video{padding-top:4.6rem}.top-video-frame{border-radius:16px;aspect-ratio:4/5}}
+
 </style>
 </head>
 <body>
@@ -917,7 +931,7 @@ p { margin: 0; }
   <!-- ============ TOP NAV ============ -->
   <nav class="nav" id="nav" aria-label="Main">
     <a class="nav-brand" href="#top" aria-label="Phir se shuruaat">
-      <span class="brand-mark">✦</span><span class="brand-text">Pahadi <em>se</em> Bihar</span>
+      <span class="brand-mark">✦</span><span class="brand-text">Meri <em>Pahaadan</em></span>
     </a>
     <div class="nav-links">
       <a href="#safar">Safar</a>
@@ -931,12 +945,26 @@ p { margin: 0; }
     </button>
   </nav>
 
+
+  <!-- ============ TOP VIDEO (Shubhankar ki video yahan chalegi) ============ -->
+  <section class="top-video" id="topVideo" aria-label="Tumhare liye ek video">
+    <div class="top-video-frame" id="topVideoFrame">
+      <video id="birthdayVideo" autoplay muted loop playsinline preload="metadata"></video>
+      <div class="top-video-placeholder" id="topVideoPlaceholder">
+        <span class="tv-play" aria-hidden="true">▶</span>
+        <p id="topVideoPlaceholderText">Yahan tumhari video chalegi</p>
+      </div>
+      <button class="top-video-sound hidden" id="topVideoSound" type="button" aria-pressed="false">Awaaz on karo</button>
+    </div>
+    <p class="top-video-caption" id="topVideoCaption">Tumhare liye, kuch khaas</p>
+  </section>
+
   <!-- ============ CHAPTER 0 — FIREWORKS + CODE ============ -->
   <section class="hero" id="top" aria-label="Aatishbaazi">
     <div class="sky" id="skyWrap">
       <canvas id="skyCanvas" aria-label="Raat ka aasman, aatishbaazi, shehar aur do pul"></canvas>
       <div class="hero-copy">
-        <p class="hero-kicker" id="heroKicker">20 December · Palampur <span>→</span> Walipur</p>
+        <p class="hero-kicker" id="heroKicker">20 December · tumhara din</p>
         <h1 id="heroTitle"><span class="hb-line">Happy Birthday</span><span class="hb-name">meri pahaadan</span></h1>
         <p class="hero-sub" id="heroSub"></p>
       </div>
@@ -964,27 +992,27 @@ p { margin: 0; }
       <header class="sec-head reveal">
         <p class="kicker" id="safarKicker">Chapter 1 · Safar</p>
         <h2 id="safarHeading">Doli ka safar</h2>
-        <p class="sec-sub" id="safarSub">Palampur ke pahadon se lekar Walipur ke aangan tak</p>
+        <p class="sec-sub" id="safarSub">Mera vision, mera plan — pahadon se ghar tak ka ek safar</p>
       </header>
 
       <div class="plan-strip reveal" id="safarPlan">
-        <span class="plan-tag" id="safarPlanTag">Asli plan</span>
+        <span class="plan-tag" id="safarPlanTag">Mera vision</span>
         <div class="plan-strip-text">
-          <p class="plan-strip-line" id="safarPlanLine">Palampur → Khet → Maidan → Ganga → Ghar</p>
+          <p class="plan-strip-line" id="safarPlanLine">Pahad → Khet → Maidan → Ganga → Ghar</p>
           <p class="plan-strip-note" id="safarPlanNote"></p>
         </div>
       </div>
 
       <div class="stage-wrap reveal" id="safarStage">
         <div class="stage" id="doliStage">
-          <canvas id="doliCanvas" aria-label="Doli ka safar — Palampur se Bihar tak, paanch drishya"></canvas>
+          <canvas id="doliCanvas" aria-label="Doli ka safar — pahadon se ghar tak, paanch drishya"></canvas>
           <div class="stage-vignette" aria-hidden="true"></div>
           <p class="scene-chip" id="sceneChip"></p>
           <div class="plan-card" id="planCard" role="status" aria-live="polite">
             <p class="plan-ornament" aria-hidden="true">✦ ✦ ✦</p>
-            <p class="plan-kicker" id="planKicker">Ye hai asli plan</p>
-            <p class="plan-title" id="planTitle">Palampur se Walipur tak</p>
-            <p class="plan-line" id="planLine">Paanch padaav · ek doli · ek ghar</p>
+            <p class="plan-kicker" id="planKicker">Mera vision, mera plan</p>
+            <p class="plan-title" id="planTitle">Pahadon se ghar tak</p>
+            <p class="plan-line" id="planLine">Paanch padaav · ek safar · ek sapna</p>
             <p class="plan-note" id="planNote"></p>
           </div>
           <div class="stop-card" id="stopCard" role="status" aria-live="polite">
@@ -1026,7 +1054,7 @@ p { margin: 0; }
             <span class="env-front" aria-hidden="true">
               <span class="env-flap"></span>
               <span class="env-lace"></span>
-              <span class="env-address"><i>Walipur, Bihar</i><small>se</small><b>Palampur, Himachal</b></span>
+              <span class="env-address"><i>tumhare Shubhankar</i><small>ki taraf se</small><b>meri pahaadan ke liye</b></span>
             </span>
             <span class="env-seal" aria-hidden="true"><span class="seal-half left"></span><span class="seal-half right"></span><span class="seal-crest">✦</span></span>
             <span class="env-stamp" aria-hidden="true"><i>✶</i><small>PAHADI<br>POST</small></span>
@@ -1167,10 +1195,10 @@ window.PB_CONFIG = {
 
   /* ---------- 3. HERO / OPENING ---------- */
   hero: {
-    kicker: "20 December · Palampur → Walipur",
+    kicker: "20 December · tumhara din",
     title: "Happy Birthday",            // big first line over the fireworks
     titleAccent: "{{callName}}",        // big italic second line
-    subtitle: "Ek safar, pahadon se ghar tak — Palampur se Walipur",
+    subtitle: "Aaj ka din sirf tumhara hai — aur ye chhota sa surprise bhi",
     scrollHint: "scroll karo, surprise shuru hota hai",
     skyHint: "aasman pe tap karo — ek aur aatishbaazi"
   },
@@ -1185,41 +1213,41 @@ window.PB_CONFIG = {
   safar: {
     kicker: "Chapter 1 · Safar",
     heading: "Doli ka safar",
-    subheading: "Palampur ke pahadon se lekar Walipur ke aangan tak",
+    subheading: "Mera vision, mera plan — pahadon se ghar tak ka ek safar",
     playLabel: "Doli chalao",
     pauseLabel: "Ruko",
     replayLabel: "Phir se chalao",
     // "asli plan" shown before the doli starts
     plan: {
-      tag: "Asli plan",
-      line: "Palampur → Khet → Maidan → Ganga → Ghar",
-      note: "paanch padaav, ek doli, aur ek hi manzil — tumhara aangan",
-      overlayKicker: "Ye hai asli plan",
-      overlayTitle: "Palampur se Walipur tak",
-      overlayLine: "Paanch padaav · ek doli · ek ghar",
+      tag: "Mera vision",
+      line: "Pahad → Khet → Maidan → Ganga → Ghar",
+      note: "ye koi proposal nahi hai — bas mera vision hai, ek din aisa safar tumhare saath",
+      overlayKicker: "Mera vision, mera plan",
+      overlayTitle: "Pahadon se ghar tak",
+      overlayLine: "Paanch padaav · ek safar · ek sapna",
       overlayNote: "doli khud chalti hai… chaho toh beech mein 'Ruko' dabaao"
     },
     sceneTitles: [
-      "Palampur — vidai ki subah",
+      "Vidai ki subah",
       "Seedhi-daar khet — utarta raasta",
       "Maidan — pahad peeche",
       "Ganga paar — shaam ka pul",
-      "Walipur — apna ghar"
+      "Apna ghar"
     ],
     stops: [
       {
-        scene: 1, when: 0.16, label: "Palampur", pause: 2.9,
+        scene: 1, when: 0.16, label: "Pahad", pause: 2.9,
         title: "Vidai ki subah",
         lines: [
           "Teri ek muskurahat pe pahad bhi jhuk jaate hain.",
-          "Aaj Palampur ne apni sabse pyaari beti ko rukhsat kiya hai."
+          "Aaj pahadon ne apni sabse pyaari beti ko rukhsat kiya hai."
         ]
       },
       {
         scene: 2, when: 0.34, label: "Khet", pause: 2.9,
         title: "Teri jadein",
         lines: [
-          "Palampur ki mitti, deodar ki khushboo, chai ke hari patte —",
+          "Pahadon ki mitti, deodar ki khushboo, chai ke hare patte —",
           "sab tere saath chal rahe hain, {{petName}}."
         ]
       },
@@ -1236,18 +1264,18 @@ window.PB_CONFIG = {
         title: "Ghar intezaar mein hai",
         lines: [
           "Ganga paar, shaam dhal rahi hai —",
-          "aur Walipur ke aangan mein tere liye diye jal rahe hain."
+          "aur ghar ke aangan mein tere liye diye jal rahe hain."
         ]
       },
       {
         scene: 5, when: 0.78, label: "Ghar", pause: 0,
         title: "Apna ghar",
         lines: [
-          "Pahadon se lekar aaya hoon, apne ghar, apne dil tak."
+          "Ye mera vision hai — pahadon se ghar tak, tumhare saath."
         ]
       }
     ],
-    arrivalLine: "Pahadon se lekar aaya hoon, apne ghar, apne dil tak."
+    arrivalLine: "Ye mera vision hai — pahadon se ghar tak, tumhare saath."
   },
 
   /* ---------- 5. CHITTHI — THE LETTER ---------- */
@@ -1260,14 +1288,14 @@ window.PB_CONFIG = {
     dateLine: "{{birthday}}",
     salutation: "Meri pyaari {{petName}},",
     paragraphs: [
-      "Aaj tumhara din hai. Aur maine socha — kya tohfa doon us ladki ko, jo mujhe pahadon se mili? Toh ye chitthi likhi hai, poori dil se.",
-      "Tumhe dekhkar lagta hai jaise Dhauladhar ki subah seedha mere saamne khadi ho. Teri hansi mein wahi roshni hai, teri baaton mein wahi thandak, aur teri aankhon mein wahi sukoon jo pahadon mein hota hai.",
-      "Main Bihar ke maidan se hoon, jahaan door tak sirf zameen aur aasman dikhta hai. Phir bhi tumhare aane se mere shehar mein pahad aa gaye. Tum Palampur se ho, par ab meri duniya ka sabse pyaara pahad tum ho.",
-      "Aaj tumhara birthday hai, toh pehli wish yeh hai — tumhari har choti se choti khwahish poori ho, tumhara chehra hamesha aise hi muskurata rahe. Aur doosri wish yeh hai ki main tumhare saath har saal is din ko aur bhi pyaara bana sakoon.",
-      "Palampur se Walipur tak ka safar lamba zaroor hai, par main waada karta hoon — tumhe kabhi akela nahi chhodunga. Jab thak jao toh sahara banoonga, jab dar lage toh saya, aur jab hasna ho toh sabse pehle main hi hasega.",
-      "Tum meri Bathina ho. Mera sukoon, meri dua, aur mera ghar. Chahe doli ho ya zindagi ka safar — main tumhe hamesha apne ghar, apne dil tak lekar aaunga."
+      "Aaj tumhara din hai, {{petName}}. Socha tha kuch bada karun, kuch aisa jo sirf tohfa na ho — ek ehsaas ho. Isiliye ye chitthi hai, aur is poori website ke peeche bas ek hi baat hai: tum.",
+      "Tum pahadon ki ho — tumhari hansi mein subah ki roshni hai, tumhari baaton mein deodar ki thandak, aur tumhare saath hone mein woh sukoon hai jo sirf unchi jagahon par milta hai. Jab tum hasti ho, lagta hai jaise poora pahad muskura raha ho.",
+      "Main maidan ka hoon, jahan door tak zameen aur aasman milte hain. Par sach ye hai ki tumhare aane ke baad meri duniya mein pahad aa gaye. Ab jahan bhi jaaun, tumhari yaad ek unchai ki tarah saath chalti hai — khoobsurat, shaant, aur meri.",
+      "Jo safar tumne is website mein dekha, woh koi proposal nahi hai. Woh mera vision hai, mera plan hai — ki ek din zindagi ka har raasta, har mod, har padaav tumhare saath ho. Pahad ho ya maidan, subah ho ya shaam, manzil se zyada khaas woh saath hai jo tumhara hai.",
+      "Aaj ke din bas itni si dua hai — tumhari har chhoti-badi khwahish poori ho, tumhara chehra hamesha aise hi khilta rahe, aur main har saal tumhare birthday ko pichle saal se zyada pyaara bana sakoon. Tum khush raho, yahi meri sabse badi wish hai.",
+      "Happy Birthday, {{callName}}. Tum meri Bathina ho — mera sukoon, meri khushi, aur meri duniya ka sabse khoobsurat pahad."
     ],
-    closing: "Hamesha tumhara,",
+    closing: "Tumhara,",
     signature: "{{myName}}"
   },
 
@@ -1305,13 +1333,25 @@ window.PB_CONFIG = {
   /* ---------- 8. CLOSING ---------- */
   closing: {
     line: "Ye toh sirf shuruaat hai. Asli safar toh tumhare saath hai.",
-    sub: "Palampur se Walipur tak — aur uske aage, hamesha.",
+    sub: "Aur ye safar abhi shuru hua hai.",
     signature: "{{myName}}",
     again: "phir se dekho",
     footer: "Banaya gaya, poori dil se · {{callName}} ke liye"
   },
 
-  /* ---------- 9. TUNE / MUSIC ---------- */
+  /* ---------- 9. TOP VIDEO (Shubhankar will add his video here) ----------
+     Video file ko assets/video/ folder mein is naam se rakho, ya neeche
+     src badal do. Video website ke sabse upar chalegi (muted autoplay,
+     loop; tap karne par awaaz on/off). File na ho toh ek sundar
+     placeholder frame dikhega. */
+  video: {
+    src: "assets/video/birthday-video.mp4",
+    poster: "",
+    caption: "Tumhare liye, kuch khaas",
+    placeholder: "Yahan tumhari video chalegi"
+  },
+
+  /* ---------- 10. TUNE / MUSIC ---------- */
   tune: {
     labelPlay: "Dhunn bajao",
     labelPause: "Dhunn band karo",
@@ -1321,7 +1361,7 @@ window.PB_CONFIG = {
     useFallbackSynth: true                     // agar audio file na mile toh soft music-box tune bajega
   },
 
-  /* ---------- 10. SHARED COLOURS (used by JS canvases) ---------- */
+  /* ---------- 11. SHARED COLOURS (used by JS canvases) ---------- */
   colors: {
     gold: "#e8c477",
     goldSoft: "#f6dfae",
@@ -7239,7 +7279,7 @@ window.PB_CONFIG = {
   set('closingSign', t(Z.signature));
   set('watchAgain', t(Z.again) + ' ↑');
   set('footerNote', t(Z.footer));
-  document.title = t((H.title || 'Happy Birthday') + (H.titleAccent ? ', ' + H.titleAccent : '') + ' · Pahadi se Bihar');
+  document.title = t((H.title || 'Happy Birthday') + ' ' + (H.titleAccent || 'meri pahaadan'));
 
   /* ---------- tune buttons mirror ---------- */
   if (PB.tune) {
@@ -7299,6 +7339,29 @@ window.PB_CONFIG = {
       window.scrollTo({ top: 0, behavior: PB.reduced() ? 'auto' : 'smooth' });
     });
   }
+
+  /* ---------- top video: Shubhankar ki video, sabse upar ---------- */
+  (function () {
+    const V = CFG.video || {};
+    const vid = $('birthdayVideo'), ph = $('topVideoPlaceholder'), btn = $('topVideoSound');
+    set('topVideoCaption', t(V.caption || ''));
+    set('topVideoPlaceholderText', t(V.placeholder || 'Yahan tumhari video chalegi'));
+    if (!vid) return;
+    if (V.poster) vid.poster = V.poster;
+    vid.addEventListener('canplay', function () {
+      if (ph) ph.classList.add('hidden');
+      if (btn) btn.classList.remove('hidden');
+      const pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+    });
+    vid.addEventListener('error', function () { if (ph) ph.classList.remove('hidden'); }, true);
+    if (V.src) { vid.src = V.src; vid.load(); }
+    if (btn) btn.addEventListener('click', function () {
+      vid.muted = !vid.muted;
+      btn.textContent = vid.muted ? 'Awaaz on karo' : 'Awaaz band karo';
+      btn.setAttribute('aria-pressed', vid.muted ? 'false' : 'true');
+      if (!vid.muted) { const pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    });
+  })();
 })();
 
 </script>
