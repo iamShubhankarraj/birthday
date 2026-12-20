@@ -170,7 +170,7 @@ window.PB_CONFIG = {
      loop; tap karne par awaaz on/off). File na ho toh ek sundar
      placeholder frame dikhega. */
   video: {
-    src: "assets/video/birthday-video.mp4",
+    src: "assets/video/birthday-video.mp4?v=3",
     poster: "",
     caption: "Tumhare liye, kuch khaas",
     placeholder: "Yahan tumhari video chalegi"
