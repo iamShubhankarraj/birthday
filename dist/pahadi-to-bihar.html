@@ -934,9 +934,44 @@ p { margin: 0; }
   .paper-sign { font-size: 2.3rem; }
 }
 
+/* intro fullscreen video */
+.intro-video { position: fixed; inset: 0; z-index: 200; background: #04050d; display: flex; }
+.intro-video.done { display: none; }
+.intro-video-box { position: relative; flex: 1; overflow: hidden; transition: all .9s cubic-bezier(.22,1,.36,1); }
+.intro-video-box video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.intro-veil { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px; background: radial-gradient(ellipse at center, rgba(7,10,23,.25), rgba(4,5,13,.82)); transition: opacity .6s ease; }
+.intro-veil.hidden { opacity: 0; pointer-events: none; }
+.intro-kicker { letter-spacing: .34em; text-transform: uppercase; font-size: .68rem; color: #e8c477; margin: 0; }
+.intro-title { font-family: var(--serif); font-size: clamp(2.2rem, 9vw, 4rem); color: #fff6e2; line-height: 1.1; }
+.intro-title em { color: #f3a2b6; }
+.intro-play { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 999px; border: 1px solid rgba(232,196,119,.7); background: rgba(20,14,8,.72); color: #ffe9bb; font-size: 1rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(8px); }
+.intro-play:disabled { opacity: .75; cursor: wait; }
+.intro-play:not(:disabled) { animation: pulseSoft 2s ease-in-out infinite; }
+.intro-play-icon { font-size: 1.2rem; }
+.intro-note { color: #cdb895; font-size: .8rem; margin: 0; letter-spacing: .08em; }
+.intro-skip { position: absolute; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 3; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,246,226,.4); background: rgba(0,0,0,.45); color: #fff6e2; font-weight: 600; cursor: pointer; }
+body.intro-lock { overflow: hidden; }
+
 </style>
 </head>
 <body>
+
+  <!-- ============ INTRO VIDEO: full screen, phir minimise ============ -->
+  <div class="intro-video" id="introVideo" role="dialog" aria-label="Tumhare liye ek video">
+    <div class="intro-video-box" id="introVideoBox">
+      <video id="introPlayer" playsinline preload="auto"></video>
+      <div class="intro-veil" id="introVeil">
+        <p class="intro-kicker">20 December · tumhara din</p>
+        <h2 class="intro-title">Happy Birthday<br><em>meri pahaadan</em></h2>
+        <button class="intro-play" id="introPlay" type="button" disabled>
+          <span class="intro-play-icon" aria-hidden="true">▶</span>
+          <span id="introPlayLabel">Video taiyaar ho rahi hai… 0%</span>
+        </button>
+        <p class="intro-note">awaaz on karke dekho</p>
+      </div>
+      <button class="intro-skip hidden" id="introSkip" type="button">Skip ›</button>
+    </div>
+  </div>
 
   <!-- ============ TOP NAV ============ -->
   <nav class="nav" id="nav" aria-label="Main">
@@ -1911,7 +1946,7 @@ window.PB_CONFIG = {
   pause = function () { userPaused = true; _pause(); };
   PB.tune.pause = pause;
   PB.tune.toggle = function () { if (playing) pause(); else { userPaused = false; play(); } };
-  function autoStart() { if (!playing && !userPaused) play(); }
+  function autoStart() { if (!playing && !userPaused && !window.__introActive) play(); }
   setTimeout(autoStart, 600);
   ['pointerdown','touchstart','keydown','wheel'].forEach(function (ev) {
     window.addEventListener(ev, autoStart, { passive: true });
@@ -7361,27 +7396,100 @@ window.PB_CONFIG = {
     });
   }
 
-  /* ---------- top video: Shubhankar ki video, sabse upar ---------- */
+  /* ---------- intro video: full screen -> minimise -> song ---------- */
   (function () {
     const V = CFG.video || {};
-    const vid = $('birthdayVideo'), ph = $('topVideoPlaceholder'), btn = $('topVideoSound');
+    const overlay = $('introVideo'), box = $('introVideoBox'), player = $('introPlayer');
+    const veil = $('introVeil'), playBtn = $('introPlay'), playLabel = $('introPlayLabel'), skipBtn = $('introSkip');
+    const slotVid = $('birthdayVideo'), ph = $('topVideoPlaceholder'), soundBtn = $('topVideoSound');
     set('topVideoCaption', t(V.caption || ''));
-    set('topVideoPlaceholderText', t(V.placeholder || 'Yahan tumhari video chalegi'));
-    if (!vid) return;
-    if (V.poster) vid.poster = V.poster;
-    vid.addEventListener('canplay', function () {
-      if (ph) ph.classList.add('hidden');
-      if (btn) btn.classList.remove('hidden');
-      const pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+    if (!overlay || !player || !V.src) { if (overlay) overlay.classList.add('done'); return; }
+    window.__introActive = true;
+    document.body.classList.add('intro-lock');
+    let finished = false, blobUrl = null;
+
+    function startSong() {
+      window.__introActive = false;
+      if (PB.tune && PB.tune.play) PB.tune.play();
+    }
+    function finishIntro() {
+      if (finished) return; finished = true;
+      /* minimise: shrink the fullscreen box toward the top slot, then hand over */
+      const slot = $('topVideoFrame');
+      document.body.classList.remove('intro-lock');
+      window.scrollTo(0, 0);
+      if (slot && slotVid) {
+        const r = slot.getBoundingClientRect();
+        box.style.position = 'fixed';
+        box.style.left = '0px'; box.style.top = '0px';
+        box.style.width = '100vw'; box.style.height = '100dvh';
+        requestAnimationFrame(function () {
+          box.style.left = r.left + 'px';
+          box.style.top = r.top + 'px';
+          box.style.width = r.width + 'px';
+          box.style.height = r.height + 'px';
+          box.style.borderRadius = '18px';
+        });
+        setTimeout(function () {
+          overlay.classList.add('done');
+          slotVid.src = blobUrl || V.src;
+          slotVid.muted = true; slotVid.loop = true;
+          if (ph) ph.classList.add('hidden');
+          if (soundBtn) soundBtn.classList.remove('hidden');
+          const pr = slotVid.play(); if (pr && pr.catch) pr.catch(function () {});
+          startSong();
+        }, 950);
+      } else {
+        overlay.classList.add('done');
+        startSong();
+      }
+    }
+    function playIntro() {
+      veil.classList.add('hidden');
+      skipBtn.classList.remove('hidden');
+      player.muted = false;
+      const pr = player.play();
+      if (pr && pr.catch) pr.catch(function () {
+        /* autoplay with sound blocked: wait for the tap */
+        veil.classList.remove('hidden');
+        skipBtn.classList.add('hidden');
+      });
+    }
+    playBtn.addEventListener('click', playIntro);
+    skipBtn.addEventListener('click', function () { try { player.pause(); } catch (e) {} finishIntro(); });
+    player.addEventListener('ended', finishIntro);
+    if (soundBtn && slotVid) soundBtn.addEventListener('click', function () {
+      slotVid.muted = !slotVid.muted;
+      soundBtn.textContent = slotVid.muted ? 'Awaaz on karo' : 'Awaaz band karo';
+      if (!slotVid.muted && PB.tune && PB.tune.pause) PB.tune.pause();
+      const pr = slotVid.play(); if (pr && pr.catch) pr.catch(function () {});
     });
-    vid.addEventListener('error', function () { if (ph) ph.classList.remove('hidden'); }, true);
-    if (V.src) { vid.src = V.src; vid.load(); }
-    if (btn) btn.addEventListener('click', function () {
-      vid.muted = !vid.muted;
-      btn.textContent = vid.muted ? 'Awaaz on karo' : 'Awaaz band karo';
-      btn.setAttribute('aria-pressed', vid.muted ? 'false' : 'true');
-      if (!vid.muted) { const pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    });
+
+    /* preload the WHOLE video first (max quality, no stopping mid-way) */
+    function ready(url) {
+      blobUrl = url;
+      player.src = url;
+      player.load();
+      playBtn.disabled = false;
+      playLabel.textContent = 'Video chalao';
+      playIntro(); /* automatic if the browser allows sound */
+    }
+    fetch(V.src).then(function (res) {
+      if (!res.ok || !res.body) throw new Error('fetch');
+      const total = Number(res.headers.get('content-length')) || 0;
+      const reader = res.body.getReader();
+      const chunks = []; let got = 0;
+      function pump() {
+        return reader.read().then(function (r) {
+          if (r.done) return new Blob(chunks, { type: 'video/mp4' });
+          chunks.push(r.value); got += r.value.length;
+          if (total) playLabel.textContent = 'Video taiyaar ho rahi hai… ' + Math.min(99, Math.round(got / total * 100)) + '%';
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function (blob) { ready(URL.createObjectURL(blob)); })
+      .catch(function () { ready(V.src); });
   })();
 })();
 
