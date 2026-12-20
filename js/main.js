@@ -152,7 +152,7 @@
   (function () {
     const V = CFG.video || {};
     const overlay = $('introVideo'), box = $('introVideoBox'), player = $('introPlayer');
-    const veil = $('introVeil'), playBtn = $('introPlay'), playLabel = $('introPlayLabel'), skipBtn = $('introSkip');
+    const veil = $('introVeil'), playBtn = $('introPlay'), playLabel = $('introPlayLabel'), skipBtn = $('introSkip'), loading = $('introLoading');
     const slotVid = $('birthdayVideo'), ph = $('topVideoPlaceholder'), soundBtn = $('topVideoSound');
     set('topVideoCaption', t(V.caption || ''));
     if (!overlay || !player || !V.src) { if (overlay) overlay.classList.add('done'); return; }
@@ -196,18 +196,45 @@
         startSong();
       }
     }
+    let userTapped = false;
+    function showLoading(on) { if (loading) loading.classList.toggle('hidden', !on); }
     function playIntro() {
-      veil.classList.add('hidden');
+      userTapped = true;
+      playLabel.textContent = 'Video load ho rahi hai…';
+      showLoading(true);
       skipBtn.classList.remove('hidden');
       player.muted = false;
       const pr = player.play();
       if (pr && pr.catch) pr.catch(function () {
-        /* autoplay with sound blocked: wait for the tap */
+        /* autoplay with sound blocked, or load failed: bring the button back */
+        showLoading(false);
         veil.classList.remove('hidden');
-        skipBtn.classList.add('hidden');
+        playLabel.textContent = 'Video chalao';
+        if (!userTapped) skipBtn.classList.add('hidden');
       });
     }
-    playBtn.addEventListener('click', playIntro);
+    player.addEventListener('playing', function () {
+      showLoading(false);
+      veil.classList.add('hidden');
+      skipBtn.classList.remove('hidden');
+    });
+    player.addEventListener('waiting', function () { if (userTapped) showLoading(true); });
+    player.addEventListener('stalled', function () { if (userTapped) showLoading(true); });
+    player.addEventListener('error', function () {
+      showLoading(false);
+      veil.classList.remove('hidden');
+      playLabel.textContent = 'Phir se try karo';
+    });
+    /* tap on the video itself always does something visible */
+    player.addEventListener('click', function () {
+      if (veil.classList.contains('hidden')) {
+        if (player.paused) playIntro(); else player.pause();
+      }
+    });
+    playBtn.addEventListener('click', function () {
+      if (player.error || player.networkState === 3) { player.load(); }
+      playIntro();
+    });
     skipBtn.addEventListener('click', function () { try { player.pause(); } catch (e) {} finishIntro(); });
     player.addEventListener('ended', finishIntro);
     if (soundBtn && slotVid) soundBtn.addEventListener('click', function () {
@@ -219,6 +246,7 @@
 
     /* load fast + play on tap: native progressive streaming (faststart mp4),
        button enabled immediately so a tap always works */
+    if (V.poster) player.poster = V.poster;
     player.src = V.src;
     player.preload = 'auto';
     player.load();
@@ -233,9 +261,10 @@
         }
       } catch (e) {}
     });
+    let autoTried = false;
     player.addEventListener('canplaythrough', function () {
-      playLabel.textContent = 'Video chalao';
-      playIntro();
+      if (!userTapped) playLabel.textContent = 'Video chalao';
+      if (!autoTried && !userTapped) { autoTried = true; playIntro(); userTapped = false; }
     });
   })();
 })();
