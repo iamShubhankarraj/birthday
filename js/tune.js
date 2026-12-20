@@ -200,7 +200,7 @@
   pause = function () { userPaused = true; _pause(); };
   PB.tune.pause = pause;
   PB.tune.toggle = function () { if (playing) pause(); else { userPaused = false; play(); } };
-  function autoStart() { if (!playing && !userPaused) play(); }
+  function autoStart() { if (!playing && !userPaused && !window.__introActive) play(); }
   setTimeout(autoStart, 600);
   ['pointerdown','touchstart','keydown','wheel'].forEach(function (ev) {
     window.addEventListener(ev, autoStart, { passive: true });
