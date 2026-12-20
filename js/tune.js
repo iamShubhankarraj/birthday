@@ -160,6 +160,7 @@
         emit();
         return;
       } catch (e) {
+        if (e && e.name === 'NotAllowedError') { starting = false; return; }
         audioBroken = true;
       }
     }
@@ -192,9 +193,22 @@
     syncUI: emit
   };
 
+  /* music by default: try autoplay; browsers block sound until first
+     interaction, so start on the very first tap/scroll/key anywhere */
+  let userPaused = false;
+  const _pause = pause;
+  pause = function () { userPaused = true; _pause(); };
+  PB.tune.pause = pause;
+  PB.tune.toggle = function () { if (playing) pause(); else { userPaused = false; play(); } };
+  function autoStart() { if (!playing && !userPaused) play(); }
+  setTimeout(autoStart, 600);
+  ['pointerdown','touchstart','keydown','wheel'].forEach(function (ev) {
+    window.addEventListener(ev, autoStart, { passive: true });
+  });
+
   // nav button
   const btn = PB.$('tuneBtn'), label = PB.$('tuneLabel');
-  if (btn) btn.addEventListener('click', function () { toggle(); });
+  if (btn) btn.addEventListener('click', function () { PB.tune.toggle(); });
   subscribe(function (on) {
     if (btn) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? cfg.labelPause : cfg.labelPlay); }
     if (label) label.textContent = on ? cfg.labelPause : cfg.labelPlay;
