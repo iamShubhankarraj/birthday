@@ -14,6 +14,23 @@
 </head>
 <body>
 
+  <!-- ============ INTRO VIDEO: full screen, phir minimise ============ -->
+  <div class="intro-video" id="introVideo" role="dialog" aria-label="Tumhare liye ek video">
+    <div class="intro-video-box" id="introVideoBox">
+      <video id="introPlayer" playsinline preload="auto"></video>
+      <div class="intro-veil" id="introVeil">
+        <p class="intro-kicker">20 December · tumhara din</p>
+        <h2 class="intro-title">Happy Birthday<br><em>meri pahaadan</em></h2>
+        <button class="intro-play" id="introPlay" type="button" disabled>
+          <span class="intro-play-icon" aria-hidden="true">▶</span>
+          <span id="introPlayLabel">Video taiyaar ho rahi hai… 0%</span>
+        </button>
+        <p class="intro-note">awaaz on karke dekho</p>
+      </div>
+      <button class="intro-skip hidden" id="introSkip" type="button">Skip ›</button>
+    </div>
+  </div>
+
   <!-- ============ TOP NAV ============ -->
   <nav class="nav" id="nav" aria-label="Main">
     <a class="nav-brand" href="#top" aria-label="Phir se shuruaat">
