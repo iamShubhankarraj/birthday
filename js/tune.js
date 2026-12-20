@@ -2,7 +2,8 @@
    tune.js — "Dhunn bajao" : tap-to-play birthday song
    Primary: assets/music/jhumi-jhumi.m4a (user's song), lazy-loaded.
    Fallback: soft music-box "Happy Birthday" melody via Web Audio.
-   Never autoplays. Everything starts from a user tap.
+   Tries to start the moment the site opens (smooth fade-in); if the browser
+   blocks sound, the first tap / scroll / key press starts it seamlessly.
    ============================================================ */
 (function () {
   'use strict';
@@ -23,7 +24,7 @@
   function ensureAudio() {
     if (audio) return audio;
     audio = new Audio();
-    audio.preload = 'none';
+    audio.preload = 'auto';
     audio.loop = cfg.loop !== false;
     audio.volume = 0;
     audio.src = cfg.audioSrc || '';
@@ -145,10 +146,34 @@
     if (padGain) { try { padGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.4); } catch (e) {} }
   }
 
+  /* ---------------- autoplay + smooth first-gesture handoff ----------------
+     The song tries to start the moment the site/card opens. If the browser
+     blocks sound until a gesture, the very first tap / scroll / key press
+     starts it — and it always fades in softly (never a sudden blast). */
+  let armed = false;
+  const ARM_EVENTS = ['pointerdown', 'touchstart', 'keydown', 'click', 'scroll', 'wheel'];
+  function disarm() {
+    if (!armed) return; armed = false;
+    ARM_EVENTS.forEach(function (ev) { window.removeEventListener(ev, onGesture, true); });
+  }
+  function onGesture(e) {
+    if (e && e.target && btn && btn.contains(e.target)) return;   // tune button has its own toggle
+    if (window.__introActive) return;                             // intro video owns the first tap
+    disarm();
+    if (!playing && !userPaused) { starting = false; play(); }
+  }
+  function armGesture() {
+    if (armed) return; armed = true;
+    ARM_EVENTS.forEach(function (ev) { window.addEventListener(ev, onGesture, { capture: true, passive: true }); });
+  }
+
+  let userPaused = false;
+
   /* ---------------- public controls ---------------- */
   async function play() {
-    if (playing || starting) return;
-    starting = true;
+    if (playing || starting) return playing;
+    if (window.__introActive) return false;
+    starting = true; userPaused = false;
     if (!audioBroken && cfg.audioSrc) {
       const a = ensureAudio();
       try {
@@ -156,24 +181,47 @@
         await a.play();
         clearFade();
         playing = true; usingSynth = false; starting = false;
-        fadeAudio(vol, 1300);
+        disarm();
+        fadeAudio(vol, 1400);
         emit();
-        return;
+        return true;
       } catch (e) {
-        if (e && e.name === 'NotAllowedError') { starting = false; return; }
+        const nm = e && e.name;
+        if (nm === 'NotAllowedError' || nm === 'AbortError') {
+          // blocked until a user gesture — file is fine, just wait for the first touch/scroll/key
+          starting = false;
+          armGesture();
+          return false;
+        }
         audioBroken = true;
       }
     }
     starting = false;
     if (cfg.useFallbackSynth !== false) {
       playing = true; usingSynth = true;
+      disarm();
       startSynth();
       emit();
+      return true;
     }
+    return false;
+  }
+
+  function armAuto() {
+    armGesture();
+    const attempt = function () { if (!playing && !starting && !userPaused && !window.__introActive) play(); };
+    // wait until every synchronous script (incl. main.js, which sets
+    // window.__introActive for the intro video) has finished parsing
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attempt);
+    else setTimeout(attempt, 0);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { starting = false; attempt(); } });
+    window.addEventListener('pageshow', function () { starting = false; attempt(); });
+    window.addEventListener('focus', function () { starting = false; attempt(); });
   }
 
   function pause() {
     if (!playing) return;
+    userPaused = true;
     playing = false;
     if (usingSynth) stopSynth();
     else if (audio) {
@@ -184,7 +232,7 @@
     emit();
   }
 
-  function toggle() { if (playing) pause(); else play(); }
+  function toggle() { if (playing) pause(); else { starting = false; play(); } }
 
   PB.tune = {
     toggle: toggle, play: play, pause: pause,
@@ -193,19 +241,6 @@
     syncUI: emit
   };
 
-  /* music by default: try autoplay; browsers block sound until first
-     interaction, so start on the very first tap/scroll/key anywhere */
-  let userPaused = false;
-  const _pause = pause;
-  pause = function () { userPaused = true; _pause(); };
-  PB.tune.pause = pause;
-  PB.tune.toggle = function () { if (playing) pause(); else { userPaused = false; play(); } };
-  function autoStart() { if (!playing && !userPaused && !window.__introActive) play(); }
-  setTimeout(autoStart, 600);
-  ['pointerdown','touchstart','keydown','wheel'].forEach(function (ev) {
-    window.addEventListener(ev, autoStart, { passive: true });
-  });
-
   // nav button
   const btn = PB.$('tuneBtn'), label = PB.$('tuneLabel');
   if (btn) btn.addEventListener('click', function () { PB.tune.toggle(); });
@@ -213,4 +248,6 @@
     if (btn) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? cfg.labelPause : cfg.labelPlay); }
     if (label) label.textContent = on ? cfg.labelPause : cfg.labelPlay;
   });
+
+  armAuto();
 })();

@@ -14,6 +14,7 @@
   /* ---------------- UI refs ---------------- */
   const chip = $('sceneChip'), stopCard = $('stopCard'), stopTitle = $('stopTitle'), stopLines = $('stopLines');
   const ribbon = $('arrivalRibbon'), toggleBtn = $('doliToggle'), replayBtn = $('doliReplay');
+  const planCard = $('planCard');
   const progress = $('progress'), progressFill = $('progressFill'), progressDoli = $('progressDoli'), nodesWrap = $('progressNodes');
 
   /* ---------------- data ---------------- */
@@ -28,7 +29,8 @@
   const finalWhen = PB.clamp(stops[LAST].when || 0.78, 0.7, 0.86);
   stops[LAST].when = finalWhen;
   const sceneTitles = (CFG.sceneTitles || []).map(PB.t);
-  const durations = [17.5, 17.0, 11.5, 13.5, 15.0];
+  const durations = [8.2, 8.0, 5.4, 6.6, 7.4];
+  const PLAN_SEC = 2.9;             // "asli plan" card shown before the doli starts walking
 
   /* ---------------- progress nodes ---------------- */
   const nodeEls = [];
@@ -44,6 +46,7 @@
   let W = 0, H = 0, u = 4, dpr = 2;
   let stageIdx = 0, p = 0, playing = true, userPaused = false, inView = false, finished = false;
   let pauseLeft = 0, stopDone = [false, false, false, false, false], arrived = false;
+  let started = false, planLeft = PLAN_SEC, planShown = false;
   let veil = 1, veilDir = 0;        // fade-in at start
   let trans = null;                 // {phase:'out'|'in', t, to}
   let T = 0, walkPhase = 0, walkAmp = 0, face = 1, followFace = null;
@@ -84,9 +87,12 @@
   }
   toggleBtn.addEventListener('click', function () {
     if (finished) return;
-    userPaused = !userPaused;
-    if (!userPaused && stopDone[stageIdx] && !arrived) {
-      // resuming from a stop: if it was the final stage, nothing more to walk
+    if (!started) {
+      // skip the plan card and start the doli right away
+      started = true; planLeft = 0; planCard && planCard.classList.remove('show');
+      userPaused = false;
+    } else {
+      userPaused = !userPaused;
     }
     syncButtons();
   });
@@ -96,8 +102,10 @@
     stageIdx = 0; p = 0; playing = true; userPaused = false; finished = false;
     pauseLeft = 0; stopDone = [false, false, false, false, false]; arrived = false;
     trans = null; veil = 1; veilDir = 0; walkAmp = 0; face = 1; followFace = null;
+    started = false; planLeft = PLAN_SEC; planShown = false;
     dust = []; confettiDone = false; ribbonTimer = 0;
     stopCard.classList.remove('show'); ribbon.classList.remove('show');
+    planCard && planCard.classList.remove('show');
     stage.classList.remove('arrived');
     chip.textContent = sceneTitles[0] || ''; chip.style.opacity = '';
     syncButtons();
@@ -145,20 +153,31 @@
     if (trans) {
       trans.t += dt;
       if (trans.phase === 'out') {
-        veil = PB.smooth(Math.min(1, trans.t / 0.55));
-        if (trans.t >= 0.55) { switchStage(trans.to); trans = { phase: 'in', t: 0 }; veil = 1; }
+        veil = PB.smooth(Math.min(1, trans.t / 0.4));
+        if (trans.t >= 0.4) { switchStage(trans.to); trans = { phase: 'in', t: 0 }; veil = 1; }
       } else {
-        veil = 1 - PB.smooth(Math.min(1, trans.t / 0.75));
-        if (trans.t >= 0.75) { trans = null; veil = 0; }
+        veil = 1 - PB.smooth(Math.min(1, trans.t / 0.55));
+        if (trans.t >= 0.55) { trans = null; veil = 0; }
       }
     } else if (veil > 0) {
-      veil = Math.max(0, veil - dt / 0.9);
+      veil = Math.max(0, veil - dt / 0.65);
+    }
+
+    // "asli plan" card before the doli starts walking
+    if (!started) {
+      if (inView) {
+        if (!planShown) { planShown = true; planCard && planCard.classList.add('show'); }
+        if (playing && !userPaused) {
+          planLeft -= dt;
+          if (planLeft <= 0) { started = true; planCard && planCard.classList.remove('show'); }
+        }
+      }
     }
 
     const stop = stops[stageIdx];
     let advancing = false;
 
-    if (!trans && playing && !userPaused && !finished) {
+    if (!trans && started && playing && !userPaused && !finished) {
       if (pauseLeft > 0) {
         pauseLeft -= dt;
         if (pauseLeft <= 0) { pauseLeft = 0; hideStop(); }
@@ -188,7 +207,7 @@
     walkAmp += (targetAmp - walkAmp) * Math.min(1, dt * (targetAmp ? 2.6 : 4.5));
     if (walkAmp < 0.004) walkAmp = 0;
     const pace = sc.pace ? sc.pace(p) : 1;
-    if (walkAmp > 0) walkPhase += dt * 1.42 * pace * (0.25 + 0.75 * walkAmp) * Math.PI * 2;
+    if (walkAmp > 0) walkPhase += dt * 1.72 * pace * (0.25 + 0.75 * walkAmp) * Math.PI * 2;
 
     // final-stage choreography
     let lower = 0, curtain = 0, stepOut = 0;
@@ -352,16 +371,17 @@
 
   /* dev hook (QA + easy debugging): PB.safar.freeze(stageIndex 0..4, p) / .state() / .resume() */
   PB.safar = {
-    state: function () { return { stageIdx: stageIdx, p: p, playing: playing, userPaused: userPaused, finished: finished, arrived: arrived, pauseLeft: pauseLeft, inView: inView }; },
+    state: function () { return { stageIdx: stageIdx, p: p, playing: playing, userPaused: userPaused, finished: finished, arrived: arrived, pauseLeft: pauseLeft, inView: inView, started: started, planLeft: planLeft }; },
     freeze: function (i, at) {
       trans = null; veil = 0; stageIdx = PB.clamp(i | 0, 0, LAST); p = PB.clamp(at != null ? at : 0.5, 0, 1);
       userPaused = true; finished = false; arrived = false; pauseLeft = 0; dust = []; followFace = null; face = 1;
+      started = true; planLeft = 0; planShown = true; planCard && planCard.classList.remove('show');
       stopDone = [0, 1, 2, 3, 4].map(function (k) { return k < stageIdx; });
       stopCard.classList.remove('show'); ribbon.classList.remove('show'); stage.classList.remove('arrived');
       chip.textContent = sceneTitles[stageIdx] || ''; chip.style.opacity = '';
       syncButtons(); resize();
     },
-    resume: function () { userPaused = false; syncButtons(); }
+    resume: function () { started = true; planLeft = 0; planCard && planCard.classList.remove('show'); userPaused = false; syncButtons(); }
   };
 
   resize();

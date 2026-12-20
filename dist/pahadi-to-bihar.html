@@ -246,14 +246,30 @@ p { margin: 0; }
 }
 .hero-kicker span { opacity: .7; letter-spacing: 0; margin: 0 .25em; }
 .hero h1 {
-  font-size: clamp(1.9rem, 5.6vw, 4.6rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(2rem, 5.6vw, 4.7rem);
   font-weight: 500;
-  letter-spacing: .015em;
+  line-height: 1.02;
+  letter-spacing: .012em;
   background: linear-gradient(180deg, #fff8e9 5%, #f3d99c 55%, #cf9f5c 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 4px 26px rgba(0, 0, 0, .65)) drop-shadow(0 0 28px rgba(232, 196, 119, .22));
   opacity: 0; transform: translateY(14px);
   animation: riseIn 1.6s var(--ease) .45s forwards;
+}
+.hero h1 .hb-line { display: block; }
+.hero h1 .hb-name {
+  display: block;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 8vw, 6.6rem);
+  line-height: 1.04;
+  letter-spacing: 0;
+  padding: 0 .1em .06em .04em;
+  background: linear-gradient(180deg, #fff3f6 0%, #ffd3dd 34%, #f5b98a 68%, #e8c477 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 #heroSub {
   margin-top: clamp(8px, 1.5vh, 14px);
@@ -370,6 +386,46 @@ p { margin: 0; }
 
 /* ---------------- safar ---------------- */
 .safar { background: radial-gradient(1100px 700px at 50% 8%, #141b3c 0%, #0a0f25 46%, #070a17 100%); }
+.plan-strip {
+  max-width: 1140px;
+  margin: -6px auto clamp(18px, 2.6vw, 28px);
+  display: flex; align-items: center; gap: 16px;
+  padding: 13px 18px;
+  border: 1px solid rgba(232, 196, 119, .28);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(236, 196, 119, .1), rgba(236, 196, 119, .03));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .28);
+}
+.plan-tag {
+  flex: 0 0 auto; white-space: nowrap;
+  font-size: .6rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
+  color: #1a1206; background: linear-gradient(180deg, #f6dfae, #d8ae62);
+  padding: 7px 12px 6px; border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(232, 196, 119, .25);
+}
+.plan-strip-text { min-width: 0; }
+.plan-strip-line { font-family: var(--serif); font-weight: 600; font-size: clamp(1rem, 2.1vw, 1.28rem); letter-spacing: .02em; color: #fff3df; line-height: 1.25; }
+.plan-strip-note { margin-top: 2px; font-size: clamp(.72rem, 1.5vw, .86rem); font-weight: 300; color: #b9b3c9; letter-spacing: .02em; line-height: 1.45; }
+.plan-card {
+  position: absolute; left: 50%; top: 50%; z-index: 5;
+  width: min(560px, calc(100% - 26px));
+  padding: clamp(14px, 2.8vw, 26px) clamp(14px, 3vw, 30px) clamp(14px, 2.6vw, 24px);
+  text-align: center;
+  background: linear-gradient(180deg, rgba(14, 10, 26, .9), rgba(8, 7, 18, .95));
+  border: 1px solid rgba(232, 196, 119, .5);
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .62), inset 0 0 0 1px rgba(255, 255, 255, .04), 0 0 60px rgba(232, 196, 119, .12);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; transform: translate(-50%, -46%) scale(.94);
+  transition: opacity .6s var(--ease), transform .7s var(--ease);
+  pointer-events: none;
+}
+.plan-card.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.plan-ornament { color: var(--gold); font-size: .58rem; letter-spacing: .46em; margin-bottom: 7px; opacity: .95; }
+.plan-kicker { font-size: clamp(.58rem, 1.4vw, .7rem); font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.plan-title { font-family: var(--serif); font-weight: 600; font-size: clamp(1.42rem, 4.2vw, 2.4rem); line-height: 1.12; color: #fff3df; text-shadow: 0 0 30px rgba(232, 196, 119, .35); }
+.plan-line { margin-top: 9px; font-family: var(--serif); font-style: italic; font-size: clamp(.92rem, 2vw, 1.18rem); color: var(--gold-2); }
+.plan-note { margin-top: 7px; font-size: clamp(.68rem, 1.5vw, .82rem); font-weight: 300; line-height: 1.5; color: #c9c2d6; }
 .stage-wrap { max-width: 1140px; margin: 0 auto; }
 .stage {
   position: relative;
@@ -494,6 +550,9 @@ p { margin: 0; }
 }
 .letter-stage.open .envelope-scene,
 .letter-stage.closing .envelope-scene { opacity: 0; transform: translateY(-26px) scale(.84); filter: blur(3px); pointer-events: none; }
+/* while the paper is open it must own the full width (no side-by-side flex shrink) */
+.letter-stage.open .envelope-scene { display: none; }
+.letter-stage.open .letter-paper { width: 100%; max-width: 760px; }
 .envelope {
   --ew: min(360px, 84vw);
   --eh: calc(var(--ew) * .64);
@@ -855,14 +914,18 @@ p { margin: 0; }
   .letter-stage { min-height: 420px; }
 }
 @media (max-width: 720px) {
-  .brand-text { display: none; }
-  .nav { gap: 6px; }
-  .nav-links { margin-left: 0; flex: 1 1 auto; justify-content: center; gap: clamp(0px, 1vw, 8px); }
-  .nav-links a { padding: 8px 6px; font-size: 1.02rem; }
-  .tune-btn { padding: 0 10px 0 8px; margin-left: 0; }
+  .brand-text { display: inline; font-size: 1.06rem; }
+  .nav { gap: 8px; }
+  .nav-links { display: none; }
+  .tune-btn { padding: 0 11px 0 8px; margin-left: auto; font-size: .64rem; gap: 7px; }
   .sky-hint { display: none; }
+  .hero-kicker { letter-spacing: .22em; font-size: .58rem; }
   .editor-zone { padding: 0; }
   .editor { max-width: none; border-left: 0; border-right: 0; border-radius: 0; }
+  .plan-strip { align-items: flex-start; gap: 11px; padding: 12px 13px; }
+  .plan-tag { margin-top: 1px; padding: 6px 10px 5px; font-size: .54rem; letter-spacing: .18em; }
+  .hero h1 { font-size: clamp(1.85rem, 8.6vw, 3rem); }
+  .hero h1 .hb-name { font-size: clamp(2.45rem, 12.2vw, 4.4rem); }
   .journey-ui { flex-direction: column-reverse; align-items: stretch; gap: 14px; margin-top: 18px; }
   .journey-buttons { justify-content: center; }
   .progress { margin: 0; flex: 0 0 auto; }
@@ -886,9 +949,9 @@ p { margin: 0; }
   .blow-btn { min-width: 180px; }
 }
 @media (max-width: 380px) {
-  .nav-links a { font-size: .95rem; padding: 8px 5px; }
-  .tune-label { font-size: .62rem; }
-  .tune-btn { padding: 0 8px 0 6px; gap: 6px; height: 34px; }
+  .brand-text { font-size: .95rem; }
+  .tune-label { font-size: .58rem; letter-spacing: .05em; }
+  .tune-btn { padding: 0 9px 0 6px; gap: 6px; height: 34px; }
   .pnode span { font-size: .54rem; letter-spacing: .08em; }
 }
 @media (max-height: 560px) and (orientation: landscape) {
@@ -952,6 +1015,10 @@ p { margin: 0; }
 .intro-skip { position: absolute; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 3; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,246,226,.4); background: rgba(0,0,0,.45); color: #fff6e2; font-weight: 600; cursor: pointer; }
 body.intro-lock { overflow: hidden; }
 
+/* intro video loading state (20 Dec 2026 phone-playback fix) */
+.intro-loading { position: absolute; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 3; padding: 10px 20px; border-radius: 999px; background: rgba(0,0,0,.55); color: #ffe9bb; font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.intro-loading.hidden { display: none; }
+
 </style>
 </head>
 <body>
@@ -959,7 +1026,8 @@ body.intro-lock { overflow: hidden; }
   <!-- ============ INTRO VIDEO: full screen, phir minimise ============ -->
   <div class="intro-video" id="introVideo" role="dialog" aria-label="Tumhare liye ek video">
     <div class="intro-video-box" id="introVideoBox">
-      <video id="introPlayer" playsinline preload="auto"></video>
+      <video id="introPlayer" playsinline preload="auto" poster="assets/video/birthday-poster.jpg"></video>
+      <div class="intro-loading hidden" id="introLoading" aria-live="polite">Video load ho rahi hai…</div>
       <div class="intro-veil" id="introVeil">
         <p class="intro-kicker">20 December · tumhara din</p>
         <h2 class="intro-title">Happy Birthday<br><em>meri pahaadan</em></h2>
@@ -1387,8 +1455,8 @@ window.PB_CONFIG = {
      loop; tap karne par awaaz on/off). File na ho toh ek sundar
      placeholder frame dikhega. */
   video: {
-    src: "assets/video/birthday-video.mp4",
-    poster: "",
+    src: "assets/video/birthday-video.mp4?v=4",
+    poster: "assets/video/birthday-poster.jpg",
     caption: "Tumhare liye, kuch khaas",
     placeholder: "Yahan tumhari video chalegi"
   },
@@ -1748,7 +1816,8 @@ window.PB_CONFIG = {
    tune.js — "Dhunn bajao" : tap-to-play birthday song
    Primary: assets/music/jhumi-jhumi.m4a (user's song), lazy-loaded.
    Fallback: soft music-box "Happy Birthday" melody via Web Audio.
-   Never autoplays. Everything starts from a user tap.
+   Tries to start the moment the site opens (smooth fade-in); if the browser
+   blocks sound, the first tap / scroll / key press starts it seamlessly.
    ============================================================ */
 (function () {
   'use strict';
@@ -1769,7 +1838,7 @@ window.PB_CONFIG = {
   function ensureAudio() {
     if (audio) return audio;
     audio = new Audio();
-    audio.preload = 'none';
+    audio.preload = 'auto';
     audio.loop = cfg.loop !== false;
     audio.volume = 0;
     audio.src = cfg.audioSrc || '';
@@ -1891,10 +1960,34 @@ window.PB_CONFIG = {
     if (padGain) { try { padGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.4); } catch (e) {} }
   }
 
+  /* ---------------- autoplay + smooth first-gesture handoff ----------------
+     The song tries to start the moment the site/card opens. If the browser
+     blocks sound until a gesture, the very first tap / scroll / key press
+     starts it — and it always fades in softly (never a sudden blast). */
+  let armed = false;
+  const ARM_EVENTS = ['pointerdown', 'touchstart', 'keydown', 'click', 'scroll', 'wheel'];
+  function disarm() {
+    if (!armed) return; armed = false;
+    ARM_EVENTS.forEach(function (ev) { window.removeEventListener(ev, onGesture, true); });
+  }
+  function onGesture(e) {
+    if (e && e.target && btn && btn.contains(e.target)) return;   // tune button has its own toggle
+    if (window.__introActive) return;                             // intro video owns the first tap
+    disarm();
+    if (!playing && !userPaused) { starting = false; play(); }
+  }
+  function armGesture() {
+    if (armed) return; armed = true;
+    ARM_EVENTS.forEach(function (ev) { window.addEventListener(ev, onGesture, { capture: true, passive: true }); });
+  }
+
+  let userPaused = false;
+
   /* ---------------- public controls ---------------- */
   async function play() {
-    if (playing || starting) return;
-    starting = true;
+    if (playing || starting) return playing;
+    if (window.__introActive) return false;
+    starting = true; userPaused = false;
     if (!audioBroken && cfg.audioSrc) {
       const a = ensureAudio();
       try {
@@ -1902,24 +1995,47 @@ window.PB_CONFIG = {
         await a.play();
         clearFade();
         playing = true; usingSynth = false; starting = false;
-        fadeAudio(vol, 1300);
+        disarm();
+        fadeAudio(vol, 1400);
         emit();
-        return;
+        return true;
       } catch (e) {
-        if (e && e.name === 'NotAllowedError') { starting = false; return; }
+        const nm = e && e.name;
+        if (nm === 'NotAllowedError' || nm === 'AbortError') {
+          // blocked until a user gesture — file is fine, just wait for the first touch/scroll/key
+          starting = false;
+          armGesture();
+          return false;
+        }
         audioBroken = true;
       }
     }
     starting = false;
     if (cfg.useFallbackSynth !== false) {
       playing = true; usingSynth = true;
+      disarm();
       startSynth();
       emit();
+      return true;
     }
+    return false;
+  }
+
+  function armAuto() {
+    armGesture();
+    const attempt = function () { if (!playing && !starting && !userPaused && !window.__introActive) play(); };
+    // wait until every synchronous script (incl. main.js, which sets
+    // window.__introActive for the intro video) has finished parsing
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attempt);
+    else setTimeout(attempt, 0);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { starting = false; attempt(); } });
+    window.addEventListener('pageshow', function () { starting = false; attempt(); });
+    window.addEventListener('focus', function () { starting = false; attempt(); });
   }
 
   function pause() {
     if (!playing) return;
+    userPaused = true;
     playing = false;
     if (usingSynth) stopSynth();
     else if (audio) {
@@ -1930,7 +2046,7 @@ window.PB_CONFIG = {
     emit();
   }
 
-  function toggle() { if (playing) pause(); else play(); }
+  function toggle() { if (playing) pause(); else { starting = false; play(); } }
 
   PB.tune = {
     toggle: toggle, play: play, pause: pause,
@@ -1939,19 +2055,6 @@ window.PB_CONFIG = {
     syncUI: emit
   };
 
-  /* music by default: try autoplay; browsers block sound until first
-     interaction, so start on the very first tap/scroll/key anywhere */
-  let userPaused = false;
-  const _pause = pause;
-  pause = function () { userPaused = true; _pause(); };
-  PB.tune.pause = pause;
-  PB.tune.toggle = function () { if (playing) pause(); else { userPaused = false; play(); } };
-  function autoStart() { if (!playing && !userPaused && !window.__introActive) play(); }
-  setTimeout(autoStart, 600);
-  ['pointerdown','touchstart','keydown','wheel'].forEach(function (ev) {
-    window.addEventListener(ev, autoStart, { passive: true });
-  });
-
   // nav button
   const btn = PB.$('tuneBtn'), label = PB.$('tuneLabel');
   if (btn) btn.addEventListener('click', function () { PB.tune.toggle(); });
@@ -1959,6 +2062,8 @@ window.PB_CONFIG = {
     if (btn) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? cfg.labelPause : cfg.labelPlay); }
     if (label) label.textContent = on ? cfg.labelPause : cfg.labelPlay;
   });
+
+  armAuto();
 })();
 
 </script>
@@ -5254,6 +5359,7 @@ window.PB_CONFIG = {
   /* ---------------- UI refs ---------------- */
   const chip = $('sceneChip'), stopCard = $('stopCard'), stopTitle = $('stopTitle'), stopLines = $('stopLines');
   const ribbon = $('arrivalRibbon'), toggleBtn = $('doliToggle'), replayBtn = $('doliReplay');
+  const planCard = $('planCard');
   const progress = $('progress'), progressFill = $('progressFill'), progressDoli = $('progressDoli'), nodesWrap = $('progressNodes');
 
   /* ---------------- data ---------------- */
@@ -5268,7 +5374,8 @@ window.PB_CONFIG = {
   const finalWhen = PB.clamp(stops[LAST].when || 0.78, 0.7, 0.86);
   stops[LAST].when = finalWhen;
   const sceneTitles = (CFG.sceneTitles || []).map(PB.t);
-  const durations = [17.5, 17.0, 11.5, 13.5, 15.0];
+  const durations = [8.2, 8.0, 5.4, 6.6, 7.4];
+  const PLAN_SEC = 2.9;             // "asli plan" card shown before the doli starts walking
 
   /* ---------------- progress nodes ---------------- */
   const nodeEls = [];
@@ -5284,6 +5391,7 @@ window.PB_CONFIG = {
   let W = 0, H = 0, u = 4, dpr = 2;
   let stageIdx = 0, p = 0, playing = true, userPaused = false, inView = false, finished = false;
   let pauseLeft = 0, stopDone = [false, false, false, false, false], arrived = false;
+  let started = false, planLeft = PLAN_SEC, planShown = false;
   let veil = 1, veilDir = 0;        // fade-in at start
   let trans = null;                 // {phase:'out'|'in', t, to}
   let T = 0, walkPhase = 0, walkAmp = 0, face = 1, followFace = null;
@@ -5324,9 +5432,12 @@ window.PB_CONFIG = {
   }
   toggleBtn.addEventListener('click', function () {
     if (finished) return;
-    userPaused = !userPaused;
-    if (!userPaused && stopDone[stageIdx] && !arrived) {
-      // resuming from a stop: if it was the final stage, nothing more to walk
+    if (!started) {
+      // skip the plan card and start the doli right away
+      started = true; planLeft = 0; planCard && planCard.classList.remove('show');
+      userPaused = false;
+    } else {
+      userPaused = !userPaused;
     }
     syncButtons();
   });
@@ -5336,8 +5447,10 @@ window.PB_CONFIG = {
     stageIdx = 0; p = 0; playing = true; userPaused = false; finished = false;
     pauseLeft = 0; stopDone = [false, false, false, false, false]; arrived = false;
     trans = null; veil = 1; veilDir = 0; walkAmp = 0; face = 1; followFace = null;
+    started = false; planLeft = PLAN_SEC; planShown = false;
     dust = []; confettiDone = false; ribbonTimer = 0;
     stopCard.classList.remove('show'); ribbon.classList.remove('show');
+    planCard && planCard.classList.remove('show');
     stage.classList.remove('arrived');
     chip.textContent = sceneTitles[0] || ''; chip.style.opacity = '';
     syncButtons();
@@ -5385,20 +5498,31 @@ window.PB_CONFIG = {
     if (trans) {
       trans.t += dt;
       if (trans.phase === 'out') {
-        veil = PB.smooth(Math.min(1, trans.t / 0.55));
-        if (trans.t >= 0.55) { switchStage(trans.to); trans = { phase: 'in', t: 0 }; veil = 1; }
+        veil = PB.smooth(Math.min(1, trans.t / 0.4));
+        if (trans.t >= 0.4) { switchStage(trans.to); trans = { phase: 'in', t: 0 }; veil = 1; }
       } else {
-        veil = 1 - PB.smooth(Math.min(1, trans.t / 0.75));
-        if (trans.t >= 0.75) { trans = null; veil = 0; }
+        veil = 1 - PB.smooth(Math.min(1, trans.t / 0.55));
+        if (trans.t >= 0.55) { trans = null; veil = 0; }
       }
     } else if (veil > 0) {
-      veil = Math.max(0, veil - dt / 0.9);
+      veil = Math.max(0, veil - dt / 0.65);
+    }
+
+    // "asli plan" card before the doli starts walking
+    if (!started) {
+      if (inView) {
+        if (!planShown) { planShown = true; planCard && planCard.classList.add('show'); }
+        if (playing && !userPaused) {
+          planLeft -= dt;
+          if (planLeft <= 0) { started = true; planCard && planCard.classList.remove('show'); }
+        }
+      }
     }
 
     const stop = stops[stageIdx];
     let advancing = false;
 
-    if (!trans && playing && !userPaused && !finished) {
+    if (!trans && started && playing && !userPaused && !finished) {
       if (pauseLeft > 0) {
         pauseLeft -= dt;
         if (pauseLeft <= 0) { pauseLeft = 0; hideStop(); }
@@ -5428,7 +5552,7 @@ window.PB_CONFIG = {
     walkAmp += (targetAmp - walkAmp) * Math.min(1, dt * (targetAmp ? 2.6 : 4.5));
     if (walkAmp < 0.004) walkAmp = 0;
     const pace = sc.pace ? sc.pace(p) : 1;
-    if (walkAmp > 0) walkPhase += dt * 1.42 * pace * (0.25 + 0.75 * walkAmp) * Math.PI * 2;
+    if (walkAmp > 0) walkPhase += dt * 1.72 * pace * (0.25 + 0.75 * walkAmp) * Math.PI * 2;
 
     // final-stage choreography
     let lower = 0, curtain = 0, stepOut = 0;
@@ -5592,16 +5716,17 @@ window.PB_CONFIG = {
 
   /* dev hook (QA + easy debugging): PB.safar.freeze(stageIndex 0..4, p) / .state() / .resume() */
   PB.safar = {
-    state: function () { return { stageIdx: stageIdx, p: p, playing: playing, userPaused: userPaused, finished: finished, arrived: arrived, pauseLeft: pauseLeft, inView: inView }; },
+    state: function () { return { stageIdx: stageIdx, p: p, playing: playing, userPaused: userPaused, finished: finished, arrived: arrived, pauseLeft: pauseLeft, inView: inView, started: started, planLeft: planLeft }; },
     freeze: function (i, at) {
       trans = null; veil = 0; stageIdx = PB.clamp(i | 0, 0, LAST); p = PB.clamp(at != null ? at : 0.5, 0, 1);
       userPaused = true; finished = false; arrived = false; pauseLeft = 0; dust = []; followFace = null; face = 1;
+      started = true; planLeft = 0; planShown = true; planCard && planCard.classList.remove('show');
       stopDone = [0, 1, 2, 3, 4].map(function (k) { return k < stageIdx; });
       stopCard.classList.remove('show'); ribbon.classList.remove('show'); stage.classList.remove('arrived');
       chip.textContent = sceneTitles[stageIdx] || ''; chip.style.opacity = '';
       syncButtons(); resize();
     },
-    resume: function () { userPaused = false; syncButtons(); }
+    resume: function () { started = true; planLeft = 0; planCard && planCard.classList.remove('show'); userPaused = false; syncButtons(); }
   };
 
   resize();
@@ -7400,7 +7525,7 @@ window.PB_CONFIG = {
   (function () {
     const V = CFG.video || {};
     const overlay = $('introVideo'), box = $('introVideoBox'), player = $('introPlayer');
-    const veil = $('introVeil'), playBtn = $('introPlay'), playLabel = $('introPlayLabel'), skipBtn = $('introSkip');
+    const veil = $('introVeil'), playBtn = $('introPlay'), playLabel = $('introPlayLabel'), skipBtn = $('introSkip'), loading = $('introLoading');
     const slotVid = $('birthdayVideo'), ph = $('topVideoPlaceholder'), soundBtn = $('topVideoSound');
     set('topVideoCaption', t(V.caption || ''));
     if (!overlay || !player || !V.src) { if (overlay) overlay.classList.add('done'); return; }
@@ -7444,18 +7569,45 @@ window.PB_CONFIG = {
         startSong();
       }
     }
+    let userTapped = false;
+    function showLoading(on) { if (loading) loading.classList.toggle('hidden', !on); }
     function playIntro() {
-      veil.classList.add('hidden');
+      userTapped = true;
+      playLabel.textContent = 'Video load ho rahi hai…';
+      showLoading(true);
       skipBtn.classList.remove('hidden');
       player.muted = false;
       const pr = player.play();
       if (pr && pr.catch) pr.catch(function () {
-        /* autoplay with sound blocked: wait for the tap */
+        /* autoplay with sound blocked, or load failed: bring the button back */
+        showLoading(false);
         veil.classList.remove('hidden');
-        skipBtn.classList.add('hidden');
+        playLabel.textContent = 'Video chalao';
+        if (!userTapped) skipBtn.classList.add('hidden');
       });
     }
-    playBtn.addEventListener('click', playIntro);
+    player.addEventListener('playing', function () {
+      showLoading(false);
+      veil.classList.add('hidden');
+      skipBtn.classList.remove('hidden');
+    });
+    player.addEventListener('waiting', function () { if (userTapped) showLoading(true); });
+    player.addEventListener('stalled', function () { if (userTapped) showLoading(true); });
+    player.addEventListener('error', function () {
+      showLoading(false);
+      veil.classList.remove('hidden');
+      playLabel.textContent = 'Phir se try karo';
+    });
+    /* tap on the video itself always does something visible */
+    player.addEventListener('click', function () {
+      if (veil.classList.contains('hidden')) {
+        if (player.paused) playIntro(); else player.pause();
+      }
+    });
+    playBtn.addEventListener('click', function () {
+      if (player.error || player.networkState === 3) { player.load(); }
+      playIntro();
+    });
     skipBtn.addEventListener('click', function () { try { player.pause(); } catch (e) {} finishIntro(); });
     player.addEventListener('ended', finishIntro);
     if (soundBtn && slotVid) soundBtn.addEventListener('click', function () {
@@ -7467,6 +7619,7 @@ window.PB_CONFIG = {
 
     /* load fast + play on tap: native progressive streaming (faststart mp4),
        button enabled immediately so a tap always works */
+    if (V.poster) player.poster = V.poster;
     player.src = V.src;
     player.preload = 'auto';
     player.load();
@@ -7481,9 +7634,10 @@ window.PB_CONFIG = {
         }
       } catch (e) {}
     });
+    let autoTried = false;
     player.addEventListener('canplaythrough', function () {
-      playLabel.textContent = 'Video chalao';
-      playIntro();
+      if (!userTapped) playLabel.textContent = 'Video chalao';
+      if (!autoTried && !userTapped) { autoTried = true; playIntro(); userTapped = false; }
     });
   })();
 })();

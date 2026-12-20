@@ -21,13 +21,13 @@ const safeScript = (js) => js.replace(/<\/script/gi, '<\\/script');
 let html = read('index.html');
 
 /* ---------- 1. inline CSS ---------- */
-const cssLink = /<link\s+rel="stylesheet"\s+href="css\/style\.css"\s*\/?>/;
+const cssLink = /<link\s+rel="stylesheet"\s+href="css\/style\.css(?:\?[^"]*)?"\s*\/?>/;
 if (!cssLink.test(html)) throw new Error('css/style.css <link> not found in index.html');
 const css = read('css/style.css');
 html = html.replace(cssLink, () => '<style>\n' + css + '\n</style>');
 
 /* ---------- 2. inline JS ---------- */
-const scriptRe = /<script\s+src="(js\/[^"]+)"\s*><\/script>/g;
+const scriptRe = /<script\s+src="(js\/[^"?]+)(?:\?[^"]*)?"\s*><\/script>/g;
 let audioEmbedded = false;
 let inlined = 0;
 html = html.replace(scriptRe, (m, rel) => {
@@ -59,6 +59,16 @@ if (EMBED_AUDIO && audioEmbedded) {
   console.log('audio   : dist/assets/music/jhumi-jhumi.m4a (sibling asset)');
 } else {
   console.warn('audio   : assets/music/jhumi-jhumi.m4a not found — fallback synth will play');
+}
+
+/* ---------- 3b. video assets (sibling copies for dist) ---------- */
+const videoSrc = join(ROOT, 'assets/video');
+if (existsSync(videoSrc)) {
+  mkdirSync(join(OUT_DIR, 'assets/video'), { recursive: true });
+  ['birthday-video.mp4', 'birthday-poster.jpg'].forEach(function (f) {
+    if (existsSync(join(videoSrc, f))) copyFileSync(join(videoSrc, f), join(OUT_DIR, 'assets/video', f));
+  });
+  console.log('video   : dist/assets/video/ (sibling assets)');
 }
 
 const kb = (n) => (n / 1024).toFixed(1) + ' KB';
