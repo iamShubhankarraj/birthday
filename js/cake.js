@@ -346,12 +346,12 @@
         rms = Math.sqrt(sum / micU8.length);
       }
       if (micCalib > 0) { micBase = Math.max(0.003, micBase * 0.8 + rms * 0.2); micCalib -= dt; }
-      const thr = Math.max(0.05, micBase * 3.1 + 0.032);
-      const raw = PB.clamp((rms - thr) / 0.11, 0, 1);
+      const thr = Math.max(0.028, micBase * 2.2 + 0.016);
+      const raw = PB.clamp((rms - thr) / 0.06, 0, 1);
       micBlowing += (raw - micBlowing) * Math.min(1, dt * (raw > micBlowing ? 16 : 5.5));
       if (micBlowing < 0.02) micBlowing = 0;
       micWant = micBlowing;
-      if (micBlowing > 0.12) holdT += dt * (0.55 + 1.15 * micBlowing) / HOLD;
+      if (micBlowing > 0.08) holdT += dt * (0.8 + 1.6 * micBlowing) / HOLD;
     }
 
     /* ---- hold-to-blow ---- */
