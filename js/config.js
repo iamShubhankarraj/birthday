@@ -116,11 +116,9 @@ window.PB_CONFIG = {
     dateLine: "{{birthday}}",
     salutation: "{{petName}},",
     paragraphs: [
-      "Aaj tumhara din hai. Socha, sirf ek wish bhej dena kaafi nahi hoga — kuch aisa banana chahiye jo tumhe muskurane par majboor kar de. Isiliye ye chhota sa surprise hai, aur ye chitthi usi ka ek hissa hai.",
-      "Tum pahadon ki ho, aur shayad isiliye tumhari hansi mein subah wali roshni hai aur tumhari baaton mein woh shaanti jo unchi jagahon par milti hai. Tumse baat karke din halka ho jata hai — ye baat main kabhi seedha keh nahi paaya, toh aaj likh di.",
-      "Jo safar tumne is website mein dekha, woh mera vision hai, mera plan hai. Koi bada daava nahi, bas ek soch hai — ki zindagi ke raaste, chahe pahad ke hon ya maidan ke, achhe logon ke saath aur khoobsurat ho jate hain. Aur tum un achhe logon mein sabse aage ho.",
-      "Aaj ke din bas itni si wish hai — tumhari har khwahish poori ho, tum hamesha aise hi hasti raho, aur tumhari zindagi mein woh sab aaye jiski tum haqdaar ho. Tum khush raho, yahi sabse badi baat hai.",
-      "Happy Birthday, {{callName}}. Aaj ka din tumhara hai — ise poori tarah jiyo."
+      "Aaj tumhara din hai, toh socha sirf wish bhej dena kaafi nahi hoga. Isiliye ye chhota sa surprise banaya hai — aur ye chitthi usi ka dil hai.",
+      "Jo safar tumne yahan dekha, woh mera vision hai, mera plan hai. Koi bada daava nahi, bas itni si soch hai ki zindagi ke raaste achhe logon ke saath aur khoobsurat ho jate hain — aur tum unmein sabse aage ho.",
+      "Bas yahi wish hai: tum hamesha aise hi hasti raho, aur tumhe woh sab mile jiski tum haqdaar ho. Happy Birthday, {{callName}}."
     ],
     closing: "Tumhara,",
     signature: "{{myName}}"
@@ -143,12 +141,12 @@ window.PB_CONFIG = {
     heading: "Ab bas, ek chhoti si wish",
     subheading: "Aankhein band karo, dil se maango… aur phoonk maaro",
     blowLabel: "Phoonk maro",
-    blowHint: "dabaaye rakho",
-    micLabel: "Mic se phoonk maro",
+    blowHint: "ya button dabaaye rakho",
+    micLabel: "🎙 Mic chalu karo, phir phoonk maro",
     micHint: "mic ki permission maango",
     micDenied: "Mic nahi mila — button dabaakar phoonk maaro.",
     micUnsupported: "Is browser mein mic nahi chal raha — button dabaakar phoonk maaro.",
-    micOn: "Ab mic par dheere se phoonk maaro — ek lambi saans.",
+    micOn: "Mic chalu hai — ab phone ke mic par zor se phoonk maro, mombattiyan sach mein bujhengi.",
     micOff: "Mic band — button dabaakar phoonk maaro.",
     blownLabel: "Wish poori!",
     blownHint: "ab phir se jalayo, ya dhunn bajao",
