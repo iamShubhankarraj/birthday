@@ -938,3 +938,7 @@ p { margin: 0; }
 .intro-note { color: #cdb895; font-size: .8rem; margin: 0; letter-spacing: .08em; }
 .intro-skip { position: absolute; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 3; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,246,226,.4); background: rgba(0,0,0,.45); color: #fff6e2; font-weight: 600; cursor: pointer; }
 body.intro-lock { overflow: hidden; }
+
+/* intro video loading state (20 Dec 2026 phone-playback fix) */
+.intro-loading { position: absolute; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 3; padding: 10px 20px; border-radius: 999px; background: rgba(0,0,0,.55); color: #ffe9bb; font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.intro-loading.hidden { display: none; }
