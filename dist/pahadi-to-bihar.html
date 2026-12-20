@@ -7465,31 +7465,26 @@ window.PB_CONFIG = {
       const pr = slotVid.play(); if (pr && pr.catch) pr.catch(function () {});
     });
 
-    /* preload the WHOLE video first (max quality, no stopping mid-way) */
-    function ready(url) {
-      blobUrl = url;
-      player.src = url;
-      player.load();
-      playBtn.disabled = false;
+    /* load fast + play on tap: native progressive streaming (faststart mp4),
+       button enabled immediately so a tap always works */
+    player.src = V.src;
+    player.preload = 'auto';
+    player.load();
+    playBtn.disabled = false;
+    playLabel.textContent = 'Video chalao';
+    player.addEventListener('progress', function () {
+      try {
+        if (player.duration && player.buffered.length) {
+          const pct = Math.round(player.buffered.end(player.buffered.length - 1) / player.duration * 100);
+          if (!player.paused) return;
+          playLabel.textContent = pct >= 100 ? 'Video chalao' : 'Video chalao · ' + pct + '% taiyaar';
+        }
+      } catch (e) {}
+    });
+    player.addEventListener('canplaythrough', function () {
       playLabel.textContent = 'Video chalao';
-      playIntro(); /* automatic if the browser allows sound */
-    }
-    fetch(V.src).then(function (res) {
-      if (!res.ok || !res.body) throw new Error('fetch');
-      const total = Number(res.headers.get('content-length')) || 0;
-      const reader = res.body.getReader();
-      const chunks = []; let got = 0;
-      function pump() {
-        return reader.read().then(function (r) {
-          if (r.done) return new Blob(chunks, { type: 'video/mp4' });
-          chunks.push(r.value); got += r.value.length;
-          if (total) playLabel.textContent = 'Video taiyaar ho rahi hai… ' + Math.min(99, Math.round(got / total * 100)) + '%';
-          return pump();
-        });
-      }
-      return pump();
-    }).then(function (blob) { ready(URL.createObjectURL(blob)); })
-      .catch(function () { ready(V.src); });
+      playIntro();
+    });
   })();
 })();
 
