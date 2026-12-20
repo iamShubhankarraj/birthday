@@ -148,26 +148,99 @@
     });
   }
 
-  /* ---------- top video: Shubhankar ki video, sabse upar ---------- */
+  /* ---------- intro video: full screen -> minimise -> song ---------- */
   (function () {
     const V = CFG.video || {};
-    const vid = $('birthdayVideo'), ph = $('topVideoPlaceholder'), btn = $('topVideoSound');
+    const overlay = $('introVideo'), box = $('introVideoBox'), player = $('introPlayer');
+    const veil = $('introVeil'), playBtn = $('introPlay'), playLabel = $('introPlayLabel'), skipBtn = $('introSkip');
+    const slotVid = $('birthdayVideo'), ph = $('topVideoPlaceholder'), soundBtn = $('topVideoSound');
     set('topVideoCaption', t(V.caption || ''));
-    set('topVideoPlaceholderText', t(V.placeholder || 'Yahan tumhari video chalegi'));
-    if (!vid) return;
-    if (V.poster) vid.poster = V.poster;
-    vid.addEventListener('canplay', function () {
-      if (ph) ph.classList.add('hidden');
-      if (btn) btn.classList.remove('hidden');
-      const pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+    if (!overlay || !player || !V.src) { if (overlay) overlay.classList.add('done'); return; }
+    window.__introActive = true;
+    document.body.classList.add('intro-lock');
+    let finished = false, blobUrl = null;
+
+    function startSong() {
+      window.__introActive = false;
+      if (PB.tune && PB.tune.play) PB.tune.play();
+    }
+    function finishIntro() {
+      if (finished) return; finished = true;
+      /* minimise: shrink the fullscreen box toward the top slot, then hand over */
+      const slot = $('topVideoFrame');
+      document.body.classList.remove('intro-lock');
+      window.scrollTo(0, 0);
+      if (slot && slotVid) {
+        const r = slot.getBoundingClientRect();
+        box.style.position = 'fixed';
+        box.style.left = '0px'; box.style.top = '0px';
+        box.style.width = '100vw'; box.style.height = '100dvh';
+        requestAnimationFrame(function () {
+          box.style.left = r.left + 'px';
+          box.style.top = r.top + 'px';
+          box.style.width = r.width + 'px';
+          box.style.height = r.height + 'px';
+          box.style.borderRadius = '18px';
+        });
+        setTimeout(function () {
+          overlay.classList.add('done');
+          slotVid.src = blobUrl || V.src;
+          slotVid.muted = true; slotVid.loop = true;
+          if (ph) ph.classList.add('hidden');
+          if (soundBtn) soundBtn.classList.remove('hidden');
+          const pr = slotVid.play(); if (pr && pr.catch) pr.catch(function () {});
+          startSong();
+        }, 950);
+      } else {
+        overlay.classList.add('done');
+        startSong();
+      }
+    }
+    function playIntro() {
+      veil.classList.add('hidden');
+      skipBtn.classList.remove('hidden');
+      player.muted = false;
+      const pr = player.play();
+      if (pr && pr.catch) pr.catch(function () {
+        /* autoplay with sound blocked: wait for the tap */
+        veil.classList.remove('hidden');
+        skipBtn.classList.add('hidden');
+      });
+    }
+    playBtn.addEventListener('click', playIntro);
+    skipBtn.addEventListener('click', function () { try { player.pause(); } catch (e) {} finishIntro(); });
+    player.addEventListener('ended', finishIntro);
+    if (soundBtn && slotVid) soundBtn.addEventListener('click', function () {
+      slotVid.muted = !slotVid.muted;
+      soundBtn.textContent = slotVid.muted ? 'Awaaz on karo' : 'Awaaz band karo';
+      if (!slotVid.muted && PB.tune && PB.tune.pause) PB.tune.pause();
+      const pr = slotVid.play(); if (pr && pr.catch) pr.catch(function () {});
     });
-    vid.addEventListener('error', function () { if (ph) ph.classList.remove('hidden'); }, true);
-    if (V.src) { vid.src = V.src; vid.load(); }
-    if (btn) btn.addEventListener('click', function () {
-      vid.muted = !vid.muted;
-      btn.textContent = vid.muted ? 'Awaaz on karo' : 'Awaaz band karo';
-      btn.setAttribute('aria-pressed', vid.muted ? 'false' : 'true');
-      if (!vid.muted) { const pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    });
+
+    /* preload the WHOLE video first (max quality, no stopping mid-way) */
+    function ready(url) {
+      blobUrl = url;
+      player.src = url;
+      player.load();
+      playBtn.disabled = false;
+      playLabel.textContent = 'Video chalao';
+      playIntro(); /* automatic if the browser allows sound */
+    }
+    fetch(V.src).then(function (res) {
+      if (!res.ok || !res.body) throw new Error('fetch');
+      const total = Number(res.headers.get('content-length')) || 0;
+      const reader = res.body.getReader();
+      const chunks = []; let got = 0;
+      function pump() {
+        return reader.read().then(function (r) {
+          if (r.done) return new Blob(chunks, { type: 'video/mp4' });
+          chunks.push(r.value); got += r.value.length;
+          if (total) playLabel.textContent = 'Video taiyaar ho rahi hai… ' + Math.min(99, Math.round(got / total * 100)) + '%';
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function (blob) { ready(URL.createObjectURL(blob)); })
+      .catch(function () { ready(V.src); });
   })();
 })();
