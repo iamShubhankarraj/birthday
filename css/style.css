@@ -910,3 +910,13 @@ p { margin: 0; }
 .top-video-sound.hidden{display:none}
 .top-video-caption{margin:.85rem 0 0;color:#e8c477;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.15rem,4vw,1.5rem)}
 @media (max-width:640px){.top-video{padding-top:4.6rem}.top-video-frame{border-radius:16px;aspect-ratio:4/5}}
+
+/* letter fit fix (mobile): envelope must not push paper off-screen */
+.letter-stage.open .envelope-scene, .letter-stage.closing .envelope-scene { position: absolute; inset: 0 auto auto 50%; transform: translateX(-50%) translateY(-26px) scale(.84); }
+.letter-paper { width: min(680px, calc(100vw - 28px)); box-sizing: border-box; }
+.letter-stage { width: 100%; box-sizing: border-box; }
+@media (max-width: 640px) {
+  .paper-body p { font-size: 1.02rem; line-height: 1.65; }
+  .paper-salutation { font-size: 1.4rem; }
+  .paper-sign { font-size: 2.3rem; }
+}
